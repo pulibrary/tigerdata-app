@@ -11,6 +11,7 @@ RSpec.describe "WelcomeController", connect_to_mediaflux: true, js: true do
       expect(page).to have_text "TigerData Web Portal"
       expect(page).to have_text "Log in"
       expect(page).to have_link "Accessibility", href: "https://accessibility.princeton.edu/help"
+      expect(page).to have_link "Diversity & Non-Discrimination", href: "https://inclusive.princeton.edu/about/our-commitment-equal-opportunity-and-non-discrimination"
     end
 
     it "shows the 'Learn More' button, which goes to the TigerData service page" do
