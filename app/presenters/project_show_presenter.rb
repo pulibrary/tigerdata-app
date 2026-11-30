@@ -4,7 +4,7 @@ class ProjectShowPresenter
   include ActiveSupport::NumberHelper
 
   delegate "id", "mediaflux_id", "status", to: :project
-  delegate "project_id", "storage_performance_expectations", "status", to: :project_metadata
+  delegate "project_id", "storage_performance_expectations", "status", "quota_allocation", to: :project_metadata
 
   attr_reader :project, :project_metadata, :project_file_display_limit, :latest_completed_download
 
@@ -162,20 +162,6 @@ class ProjectShowPresenter
     project_metadata.project_id
   end
 
-  def quota_allocation(session_id: nil)
-    return project_metadata.storage_capacity if session_id.nil?
-
-    persisted = project_metadata.quota_allocation_raw
-    value = persisted.to_f
-
-    value * default_capacity_divisor
-  end
-
-  def formatted_quota_allocation(session_id:)
-    value = quota_allocation(session_id: session_id)
-    format("%.0f", value)
-  end
-
   def formatted_quota_percentage
     value = quota_percentage
     format("%.3f", value)
@@ -309,11 +295,6 @@ class ProjectShowPresenter
     else
       date.to_datetime || NilDate
     end
-  end
-
-  # Capacity is in bytes
-  def default_capacity_divisor
-    1.0 / (1000.0**3)
   end
 
   def xml_presenter_args
