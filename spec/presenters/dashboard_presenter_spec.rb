@@ -53,8 +53,7 @@ describe DashboardPresenter, type: :model, connect_to_mediaflux: false do
       end
 
       it "has the quota information" do
-        expect(presenter.all_projects.map(&:quota_allocation).uniq).to eq([{ "size" => { "approved" => 500, "requested" => 500 },
-                                                                             "unit" => { "approved" => "GB", "requested" => "GB" } }])
+        expect(presenter.all_projects.map(&:quota_allocation).uniq).to eq(["1 MB"])
         expect(presenter.all_projects.map(&:quota_percentage)).to eq([18.105, 1, 1, 1])
       end
     end
