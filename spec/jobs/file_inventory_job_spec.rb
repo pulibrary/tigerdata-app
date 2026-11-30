@@ -89,10 +89,11 @@ RSpec.describe FileInventoryJob, connect_to_mediaflux: true, integration: true d
     end
 
     context "when an Mediaflux::SessionExpired error occurs" do
+      let(:file_inventory) { instance_double(ProjectFileInventory) }
+
       before do
-        project_in_mediaflux # be sure the project is instantiated
-        allow(Project).to receive(:find).with(project_in_mediaflux.id).and_return(project_in_mediaflux)
-        allow(project_in_mediaflux).to receive(:file_list_to_file).and_raise(Mediaflux::SessionExpired)
+        allow(ProjectFileInventory).to receive(:new).and_return(file_inventory)
+        allow(file_inventory).to receive(:generate).and_raise(Mediaflux::SessionExpired)
       end
 
       it "it handles the Mediaflux::SessionExpired exception and fails the job" do

@@ -88,12 +88,6 @@ class Project < ApplicationRecord
     results = resolve_iterator_request(iterator_id: iterator_id, session_id: session_id, size: size)
   end
 
-  # Fetches the entire file list to a file
-  def file_list_to_file(session_id:, filename:)
-    file_inventory = ProjectFileInventory.new(project: self, session_id:, filename:)
-    file_inventory.generate()
-  end
-
   private
 
   def files_from_iterator(iterator_resp)
