@@ -162,8 +162,8 @@ class ProjectShowPresenter
     project_metadata.project_id
   end
 
-  def quota_allocation(session_id: nil)
-    return project_metadata.storage_capacity if session_id.nil?
+  def quota_allocation
+    return project_metadata.storage_capacity if project_metadata.quota_allocation_raw == 0
 
     persisted = project_metadata.quota_allocation_raw
     value = persisted.to_f
@@ -171,8 +171,8 @@ class ProjectShowPresenter
     value * default_capacity_divisor
   end
 
-  def formatted_quota_allocation(session_id:)
-    value = quota_allocation(session_id: session_id)
+  def formatted_quota_allocation
+    value = quota_allocation
     format("%.0f", value)
   end
 
