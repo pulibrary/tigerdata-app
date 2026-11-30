@@ -114,6 +114,8 @@ footer {
       }
 
       .pul-accessible {
+        display: flex;
+        flex-direction: column;
         a {
           color: $white;
           text-decoration: none;
