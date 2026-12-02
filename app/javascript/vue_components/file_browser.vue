@@ -136,8 +136,14 @@ const displayWarning = ref(props.files.length > props.fileDisplayLimit);
 const currentObject = ref(displayedFiles.value[0]);
 
 async function loadFiles(pathId) {
-  const result = await fetch(`${props.directoryListUrl}?pathid=${pathId}`);
+  const result = await fetch(`${props.directoryListUrl}?pathid=${pathId}`, {
+    headers: { Accept: 'application/json' },
+  });
   const json = await result.json();
+  if (result.status === 401 && json.redirect) {
+    window.location.assign(json.redirect);
+    return [];
+  }
   displayWarning.value = !json.complete;
   return json.files || [];
 }

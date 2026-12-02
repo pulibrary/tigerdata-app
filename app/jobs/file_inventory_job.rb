@@ -28,6 +28,11 @@ class FileInventoryJob < ApplicationJob
     raise "Invalid user id #{user_id} for job #{job_id}" if user.nil?
     Rails.logger.debug inspect
 
+    if system_or_missing_session?(mediaflux_session)
+      fail_inventory_request(user_id: user.id, project: project, job_id: @job_id, error: "Mediaflux user session required")
+      return
+    end
+
     # set the mediaflux session to the one the user created, do not just utilize the system one
     user.mediaflux_from_session({ mediaflux_session: })
 
@@ -47,9 +52,8 @@ class FileInventoryJob < ApplicationJob
 
   private
 
-  def mediaflux_session
-    logon_request = Mediaflux::LogonRequest.new
-    logon_request.session_token
+  def system_or_missing_session?(session_id)
+    session_id.blank? || session_id == SystemUser.mediaflux_session
   end
 
   def filename_for_export
@@ -58,10 +62,10 @@ class FileInventoryJob < ApplicationJob
     pathname.join("#{job_id}.csv").to_s
   end
 
-  def fail_inventory_request(user_id:, project:, job_id:)
+  def fail_inventory_request(user_id:, project:, job_id:, error: "Mediaflux session expired")
     inventory_request = FileInventoryRequest.find_by(user_id: user_id, project_id: project.id, job_id: job_id)
     project_metadata = ProjectMetadata.new(project)
-    request_details = { project_title: project_metadata.title, error: "Mediaflux session expired" }
+    request_details = { project_title: project_metadata.title, error: error }
     inventory_request.update(state: InventoryRequest::FAILED, request_details: request_details,
                              completion_time: Time.current.in_time_zone("America/New_York"))
     inventory_request

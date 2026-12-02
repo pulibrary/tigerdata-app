@@ -66,6 +66,7 @@ class ProjectsController < ApplicationController
   # Used via an AJAX call to retrieve the list of files for a given path within a project
   def directory_listing
     return if project_metadata.blank?
+    return unless user_mediaflux_session?
 
     path_id = params["pathid"]&.to_i || project.mediaflux_id
     # TODO: We should not be adding the '+1' below to make the test pass.  Complete from mediaflux or another way to calculate it should really be correct
@@ -101,6 +102,7 @@ class ProjectsController < ApplicationController
 
   def list_contents
     return if project_metadata.blank?
+    return unless user_mediaflux_session?
 
     project_job_service.list_contents_job(user: current_user)
 
@@ -121,6 +123,9 @@ class ProjectsController < ApplicationController
     if file_inventory_request.nil?
       # TODO: handle error
       redirect_to "/"
+    elsif file_inventory_request.user_id != current_user.id
+      flash[:alert] = I18n.t(:access_denied)
+      redirect_to dashboard_path
     else
       filename = file_inventory_request.output_file
       params[:id] = file_inventory_request.project_id
@@ -185,6 +190,19 @@ class ProjectsController < ApplicationController
 
   def project_job_service
     @project_job_service ||= ProjectJobService.new(project:)
+  end
+
+  # asset.query must run as the signed-in Mediaflux user. The system account can see every file.
+  def user_mediaflux_session?
+    return true if session[:active_web_user] && current_user.mediaflux_session.present?
+
+    passthru = mediaflux_passthru_path(path: request.fullpath)
+    if request.format.json?
+      render json: { redirect: passthru }, status: :unauthorized
+    else
+      redirect_to passthru
+    end
+    false
   end
 
   def project
