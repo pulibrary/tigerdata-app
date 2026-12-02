@@ -105,9 +105,14 @@ window.projectStyle = projectStyle;
 window.projectTab = projectTab;
 
 async function fetchListContents(listContentsPath) {
-  const response = await fetch(listContentsPath);
+  const response = await fetch(listContentsPath, { headers: { Accept: 'application/json' } });
+  const body = await response.json();
+  if (response.status === 401 && body.redirect) {
+    window.location.assign(body.redirect);
+    return null;
+  }
 
-  return response.json();
+  return body;
 }
 
 function initListContentsModal() {
@@ -120,6 +125,9 @@ function initListContentsModal() {
       requestListContents.addEventListener('click', () => {
         const listContentsPromise = fetchListContents(listContentsPath.value);
         listContentsPromise.then((response) => {
+          if (!response) {
+            return;
+          }
           const $alert = document.getElementById('project-alert');
           if ($alert) {
             $alert.textContent = response.message;
