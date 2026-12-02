@@ -50,7 +50,7 @@ class ApplicationController < ActionController::Base
     yield
   rescue ActionView::Template::Error, Mediaflux::SessionExpired => e
     raise unless e.is_a?(Mediaflux::SessionExpired) || e.cause.is_a?(Mediaflux::SessionExpired)
-    if session[:active_web_user]
+    if session[:active_web_user] || file_listing_action?
       redirect_to mediaflux_passthru_path(path: request.path)
     elsif session_error_handler
       retry
@@ -67,6 +67,11 @@ class ApplicationController < ActionController::Base
     else
       raise
     end
+  end
+
+  # File listings must not be retried on the system account. That account can see files the user cannot.
+  def file_listing_action?
+    controller_path == "projects" && %w[directory_listing list_contents].include?(action_name)
   end
 
   def session_error_handler

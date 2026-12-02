@@ -185,24 +185,38 @@ RSpec.describe ProjectsController, type: ["controller", "feature"] do
         sign_in researcher_user
       end
 
-      it "enqueues a job and tells the user" do
+      it "does not enqueue a job when the mediaflux session is the system account" do
         get :list_contents, params: { id: project.id, format: :json }
-        expect(enqueued_jobs.size).to eq(1)
-        expect(response.content_type).to eq("application/json; charset=utf-8")
-        expect(response.body).to eq("{\"message\":\"File list for \\\"#{project_metadata.title}\\\" is being generated in the background. " \
-                                    "A link to the downloadable file list will be available in the \\\"Recent Activity\\\" section " \
-                                    "of your dashboard when it is available. You may safely navigate away from this page or close this tab.\"}")
+        expect(enqueued_jobs.size).to eq(0)
+        expect(response).to have_http_status(:unauthorized)
+        expect(JSON.parse(response.body)["redirect"]).to include("/mediaflux_passthru")
       end
 
-      context "when the job fails" do
+      context "with a mediaflux user session" do
         before do
-          allow(ProjectJobService).to receive(:new).and_raise(StandardError, "something went wrong")
+          session[:mediaflux_session] = SystemUser.mediaflux_session
+          session[:active_web_user] = true
         end
 
-        it "returns an error message" do
+        it "enqueues a job and tells the user" do
           get :list_contents, params: { id: project.id, format: :json }
+          expect(enqueued_jobs.size).to eq(1)
           expect(response.content_type).to eq("application/json; charset=utf-8")
-          expect(response.body).to eq("{\"message\":\"Document list could not be generated.\"}")
+          expect(response.body).to eq("{\"message\":\"File list for \\\"#{project_metadata.title}\\\" is being generated in the background. " \
+                                      "A link to the downloadable file list will be available in the \\\"Recent Activity\\\" section " \
+                                      "of your dashboard when it is available. You may safely navigate away from this page or close this tab.\"}")
+        end
+
+        context "when the job fails" do
+          before do
+            allow(ProjectJobService).to receive(:new).and_raise(StandardError, "something went wrong")
+          end
+
+          it "returns an error message" do
+            get :list_contents, params: { id: project.id, format: :json }
+            expect(response.content_type).to eq("application/json; charset=utf-8")
+            expect(response.body).to eq("{\"message\":\"Document list could not be generated.\"}")
+          end
         end
       end
     end
@@ -352,54 +366,67 @@ RSpec.describe ProjectsController, type: ["controller", "feature"] do
         sign_in researcher_user
       end
 
-      it "returns the directory listing as json" do
+      it "does not list files when the mediaflux session is the system account" do
         get :directory_listing, params: { id: project.id, format: :json }
-
-        expect(response.content_type).to eq("application/json; charset=utf-8")
-        response_json = JSON.parse(response.body)
-        expect(response_json["currentPathId"]).to eq(project.mediaflux_id)
-        expect(response_json["files"]).to eq([])
+        expect(response).to have_http_status(:unauthorized)
+        expect(JSON.parse(response.body)["redirect"]).to include("/mediaflux_passthru")
       end
 
-      context "a project with files in mediaflux", integration: true do
-        let(:project) { test_project_from_path("/princeton/tigerdata/RDSS/Query/BProject") }
+      context "with a mediaflux user session" do
+        before do
+          session[:mediaflux_session] = SystemUser.mediaflux_session
+          session[:active_web_user] = true
+        end
 
-        it "returns the top level directory listing as json" do
+        it "returns the directory listing as json" do
           get :directory_listing, params: { id: project.id, format: :json }
 
           expect(response.content_type).to eq("application/json; charset=utf-8")
           response_json = JSON.parse(response.body)
           expect(response_json["currentPathId"]).to eq(project.mediaflux_id)
-          expect(response_json["files"].count).to eq(6)
-          expect(response_json["files"].count { |f| f["collection"] }).to eq(1)
-          expect(response_json["files"].first["name"]).to eq("A0")
-          expect(response_json["files"].last["name"]).to eq("parent_1")
-
-          get :directory_listing, params: { id: project.id, format: :json, pathid: response_json["files"].last["id"] }
-
-          expect(response.content_type).to eq("application/json; charset=utf-8")
-          subfolder_response = JSON.parse(response.body)
-          expect(subfolder_response["currentPathId"]).to eq(response_json["files"].last["id"].to_i)
-          subfolder_files = subfolder_response["files"]
-          expect(subfolder_files.count { |f| f["collection"] }).to eq(2)
-          expect(subfolder_files.count).to eq(17)
-          expect(subfolder_files.first["name"]).to eq("A0")
-          expect(subfolder_files.last["name"]).to eq("child_2")
+          expect(response_json["files"]).to eq([])
         end
-      end
 
-      context "when mediaflux returns an error" do
-        let(:project) { FactoryBot.create(:project, mediaflux_id: -12_345) }
+        context "a project with files in mediaflux", integration: true do
+          let(:project) { test_project_from_path("/princeton/tigerdata/RDSS/Query/BProject") }
 
-        it "returns the error message as json" do
-          researcher_user.sysadmin = true
-          researcher_user.save
+          it "returns the top level directory listing as json" do
+            get :directory_listing, params: { id: project.id, format: :json }
 
-          get :directory_listing, params: { id: project.id, format: :json }
+            expect(response.content_type).to eq("application/json; charset=utf-8")
+            response_json = JSON.parse(response.body)
+            expect(response_json["currentPathId"]).to eq(project.mediaflux_id)
+            expect(response_json["files"].count).to eq(6)
+            expect(response_json["files"].count { |f| f["collection"] }).to eq(1)
+            expect(response_json["files"].first["name"]).to eq("A0")
+            expect(response_json["files"].last["name"]).to eq("parent_1")
 
-          expect(response.content_type).to eq("application/json; charset=utf-8")
-          response_json = JSON.parse(response.body)
-          expect(response_json["error"]).to include("call to service 'asset.query' failed")
+            get :directory_listing, params: { id: project.id, format: :json, pathid: response_json["files"].last["id"] }
+
+            expect(response.content_type).to eq("application/json; charset=utf-8")
+            subfolder_response = JSON.parse(response.body)
+            expect(subfolder_response["currentPathId"]).to eq(response_json["files"].last["id"].to_i)
+            subfolder_files = subfolder_response["files"]
+            expect(subfolder_files.count { |f| f["collection"] }).to eq(2)
+            expect(subfolder_files.count).to eq(17)
+            expect(subfolder_files.first["name"]).to eq("A0")
+            expect(subfolder_files.last["name"]).to eq("child_2")
+          end
+        end
+
+        context "when mediaflux returns an error" do
+          let(:project) { FactoryBot.create(:project, mediaflux_id: -12_345) }
+
+          it "returns the error message as json" do
+            researcher_user.sysadmin = true
+            researcher_user.save
+
+            get :directory_listing, params: { id: project.id, format: :json }
+
+            expect(response.content_type).to eq("application/json; charset=utf-8")
+            response_json = JSON.parse(response.body)
+            expect(response_json["error"]).to include("call to service 'asset.query' failed")
+          end
         end
       end
     end
@@ -509,6 +536,12 @@ RSpec.describe ProjectsController, type: ["controller", "feature"] do
           expect(response.headers["Content-Disposition"]).to include("attachment; filename=\"filelist-10.34770-tbd-#{Time.current.in_time_zone('America/New_York').strftime('%Y-%m-%d-%H-%M')}.csv\"")
           expect(response.body).to eq(File.read(inventory_request_request.output_file))
         end
+      end
+
+      it "does not send another user's file list" do
+        inventory_request_request.update!(user_id: FactoryBot.create(:user).id)
+        get :file_list_download, params: { job_id: inventory_request_request.job_id }
+        expect(response).to redirect_to dashboard_path
       end
 
       context "when the job_id is invalid" do
