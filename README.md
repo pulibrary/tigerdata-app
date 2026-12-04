@@ -15,7 +15,81 @@ This application provides a front end for users to create and manage projects th
 - Design documents and meeting notes are in [Google Drive](https://drive.google.com/drive/u/1/folders/0AJ7rJ2akICY2Uk9PVA)
 - RDSS internal notes are in a [separate directory](https://drive.google.com/drive/u/1/folders/1kG6oJBnGqOUdM2cHKPxCOC9fBmAJ7iDo)
 - A set of requirements derived from early sketches is [here](https://docs.google.com/document/d/1U06FBX0qR9iMNiWes5YhP0schcPiLTmFwjHurduSb3A/edit).
-- We're writing a ["Missing Manual"](docs/) for the subset of Mediaflux that is used by TigerData.
+
+### Docs directory index
+Index of the files in [`docs/`](https://github.com/pulibrary/tigerdata-app/tree/main/docs) (as of 2026-12-04).
+
+
+#### Top-level documents
+
+| File | Topic |
+|------|-------|
+| [README.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/README.md) | Subset of Mediaflux that is used by TigerData |
+| [DATADOG.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/DATADOG.md) | Datadog |
+| [DEPLOYMENT.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/DEPLOYMENT.md) | Deploying TigerData |
+| [aterm_101.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/aterm_101.md) | Aterm |
+| [authorization-experiment.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/authorization-experiment.md) | Authorization Experiments |
+| [checkmk.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/checkmk.md) | CheckMK Configuration for tigerdata |
+| [chuck_project_creation.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/chuck_project_creation.md) | How Chuck creates a project in aterm |
+| [deleting_project_requests.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/deleting_project_requests.md) | How to remove project requests in TigerData |
+| [field_components.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/field_components.md) | Form field styles |
+| [local_development.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/local_development.md) | Local Development with MediaFlux |
+| [mediaflux_create_calls.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/mediaflux_create_calls.md) | Calls to Mediaflux made during `ProjectMediaflux.create!` |
+| [mediaflux_manual_installation.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/mediaflux_manual_installation.md) | Mediaflux manual installation |
+| [mediaflux_script_access.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/mediaflux_script_access.md) | Access permissions for Mediaflux script |
+| [mediaflux_services.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/mediaflux_services.md) | Custom Services in Mediaflux |
+| [nomad-ci.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/nomad-ci.md) | Nomad for CI |
+| [processing_user_errors.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/processing_user_errors.md) | Project Import Errors |
+| [prod_VM_rebuild.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/prod_VM_rebuild.md) | Production VM rebuild |
+| [request_wizard.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/request_wizard.md) | New Project Request Wizards |
+| [roles.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/roles.md) | User Roles |
+| [sandbox_data.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/sandbox_data.md) | Script to populate a Mediaflux server with sample data |
+| [td_xml_schema_101.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/td_xml_schema_101.md) | TigerData Schema Overall Structure |
+| [validate_xml_schema.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/validate_xml_schema.md) | Validate the TigerData XML Schema |
+
+#### Scripts (top level)
+
+| File | Notes |
+|------|-------|
+| [add_approval_metadata.tcl](https://github.com/pulibrary/tigerdata-app/blob/main/docs/add_approval_metadata.tcl) | Tcl script: add approval metadata |
+| [schema_script.txt](https://github.com/pulibrary/tigerdata-app/blob/main/docs/schema_script.txt) | Schema script (text) |
+
+#### [`schema/`](https://github.com/pulibrary/tigerdata-app/tree/main/docs/schema)
+
+| File | Notes |
+|------|-------|
+| [readme.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/schema/readme.md) | README for the schema scripts |
+| [000_destroy_all.tcl](https://github.com/pulibrary/tigerdata-app/blob/main/docs/schema/000_destroy_all.tcl) | Destroy all |
+| [001_schema_v08_create.tcl](https://github.com/pulibrary/tigerdata-app/blob/main/docs/schema/001_schema_v08_create.tcl) | Create schema v08 |
+| [002_namespaces_create.tcl](https://github.com/pulibrary/tigerdata-app/blob/main/docs/schema/002_namespaces_create.tcl) | Create namespaces |
+| [003_project_create_minimal.tcl](https://github.com/pulibrary/tigerdata-app/blob/main/docs/schema/003_project_create_minimal.tcl) | Create minimal project |
+| [004_project_create_blue_mountain.tcl](https://github.com/pulibrary/tigerdata-app/blob/main/docs/schema/004_project_create_blue_mountain.tcl) | Create Blue Mountain project |
+| [005_project_create_td_testing.tcl](https://github.com/pulibrary/tigerdata-app/blob/main/docs/schema/005_project_create_td_testing.tcl) | Create TD testing project |
+| [006_project_migrate_metadata.tcl](https://github.com/pulibrary/tigerdata-app/blob/main/docs/schema/006_project_migrate_metadata.tcl) | Migrate project metadata |
+| [TestFixtures.tcl](https://github.com/pulibrary/tigerdata-app/blob/main/docs/schema/TestFixtures.tcl) | Test fixtures |
+
+#### [`schema-migration-poc/`](https://github.com/pulibrary/tigerdata-app/tree/main/docs/schema-migration-poc)
+
+| File | Notes |
+|------|-------|
+| [schema_migration.md](https://github.com/pulibrary/tigerdata-app/blob/main/docs/schema-migration-poc/schema_migration.md) | Schema Migration Scripts |
+| [20250429_0001_schema_create.tcl](https://github.com/pulibrary/tigerdata-app/blob/main/docs/schema-migration-poc/20250429_0001_schema_create.tcl) | Create schema |
+| [20250429_0002_namespaces_create.tcl](https://github.com/pulibrary/tigerdata-app/blob/main/docs/schema-migration-poc/20250429_0002_namespaces_create.tcl) | Create namespaces |
+| [20250429_0003_project_create.tcl](https://github.com/pulibrary/tigerdata-app/blob/main/docs/schema-migration-poc/20250429_0003_project_create.tcl) | Create project |
+| [20250429_0004_add_optional_field.tcl](https://github.com/pulibrary/tigerdata-app/blob/main/docs/schema-migration-poc/20250429_0004_add_optional_field.tcl) | Add optional field |
+| [20250429_0005_add_required_field.tcl](https://github.com/pulibrary/tigerdata-app/blob/main/docs/schema-migration-poc/20250429_0005_add_required_field.tcl) | Add required field |
+| [20250430_0001_populating_required_field.tcl](https://github.com/pulibrary/tigerdata-app/blob/main/docs/schema-migration-poc/20250430_0001_populating_required_field.tcl) | Populate required field |
+
+#### [`images/`](https://github.com/pulibrary/tigerdata-app/tree/main/docs/images)
+
+| File | Notes |
+|------|-------|
+| [chuck_metadata.png](https://github.com/pulibrary/tigerdata-app/blob/main/docs/images/chuck_metadata.png) | Image |
+| [early_adopter_tracking.png](https://github.com/pulibrary/tigerdata-app/blob/main/docs/images/early_adopter_tracking.png) | Image |
+| [form_field_examples.png](https://github.com/pulibrary/tigerdata-app/blob/main/docs/images/form_field_examples.png) | Image |
+| [tiger_data_app_deploy0.png](https://github.com/pulibrary/tigerdata-app/blob/main/docs/images/tiger_data_app_deploy0.png) | Image |
+| [tiger_data_app_deploy1.png](https://github.com/pulibrary/tigerdata-app/blob/main/docs/images/tiger_data_app_deploy1.png) | Image |
+| [tiger_data_app_deploy2.png](https://github.com/pulibrary/tigerdata-app/blob/main/docs/images/tiger_data_app_deploy2.png) | Image |
 
 ## Structure
 
