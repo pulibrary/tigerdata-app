@@ -59,7 +59,7 @@ RSpec.describe PrincetonUsers, type: :model do
         allow(entry).to receive(:[]).with(:pudisplayname).and_return(["Graduate School Jobs, "])
         allow(entry).to receive(:[]).with(:edupersonprincipalname).and_return(["email@princeton.edu"])
         allow(entry).to receive(:[]).with(:givenname).and_return([])
-         allow(entry).to receive(:[]).with(:useraccountcontrol).and_return(["66048"])
+        allow(entry).to receive(:[]).with(:useraccountcontrol).and_return(["66048"])
 
         expect { described_class.create_users_from_ldap(current_uid_start: "gsj", ldap_connection: connection) }.to change { User.count }.by(1)
         expect(User.last.uid).to eq("gsjobs")
@@ -84,7 +84,7 @@ RSpec.describe PrincetonUsers, type: :model do
         allow(entry).to receive(:[]).with(:pudisplayname).and_return(["Graduate School Jobs, "])
         allow(entry).to receive(:[]).with(:edupersonprincipalname).and_return([])
         allow(entry).to receive(:[]).with(:givenname).and_return([])
-         allow(entry).to receive(:[]).with(:useraccountcontrol).and_return(["66048"])
+        allow(entry).to receive(:[]).with(:useraccountcontrol).and_return(["66048"])
 
         expect { described_class.create_users_from_ldap(current_uid_start: "gsj", ldap_connection: connection) }
           .to change { User.count }.by(0)
