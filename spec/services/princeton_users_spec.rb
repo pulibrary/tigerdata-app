@@ -23,14 +23,15 @@ RSpec.describe PrincetonUsers, type: :model do
       let(:status) { OpenStruct.new(message: "Success") }
 
       it "returns creates the user" do
-        allow(connection).to receive(:search).with(attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname], filter: anything).and_return([])
-        allow(connection).to receive(:search).with(attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname],
+        allow(connection).to receive(:search).with(attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname, :useraccountcontrol], filter: anything).and_return([])
+        allow(connection).to receive(:search).with(attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname, :useraccountcontrol],
                                                    filter: (~ Net::LDAP::Filter.eq("pustatus", "guest")) & Net::LDAP::Filter.eq("uid", "gsjo*")).and_return([entry])
         allow(entry).to receive(:[]).with(:uid).and_return(["gsjobs"])
         allow(entry).to receive(:[]).with(:sn).and_return(["Graduate School Jobs"])
         allow(entry).to receive(:[]).with(:pudisplayname).and_return(["Graduate School Jobs, "])
         allow(entry).to receive(:[]).with(:edupersonprincipalname).and_return(["email@princeton.edu"])
         allow(entry).to receive(:[]).with(:givenname).and_return([])
+        allow(entry).to receive(:[]).with(:useraccountcontrol).and_return(["66048"])
 
         expect { described_class.create_users_from_ldap(current_uid_start: "gsj", ldap_connection: connection) }.to change { User.count }.by(1)
         user = User.last
@@ -41,7 +42,7 @@ RSpec.describe PrincetonUsers, type: :model do
         expect(user.email).to eq("email@princeton.edu")
         expect(user.provider).to eq("cas")
         PrincetonUsers::CHARS_AND_NUMS.each do |char|
-          expect(connection).to have_received(:search).with(attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname],
+          expect(connection).to have_received(:search).with(attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname, :useraccountcontrol],
                                                             filter: (~ Net::LDAP::Filter.eq("pustatus", "guest")) & Net::LDAP::Filter.eq("uid", "gsj#{char}*"))
         end
       end
@@ -50,14 +51,15 @@ RSpec.describe PrincetonUsers, type: :model do
         error_status = OpenStruct.new(message: "Error")
 
         allow(connection).to receive(:get_operation_result).and_return(error_status, status)
-        allow(connection).to receive(:search).with(attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname], filter: anything).and_return([])
-        allow(connection).to receive(:search).with(attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname],
+        allow(connection).to receive(:search).with(attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname, :useraccountcontrol], filter: anything).and_return([])
+        allow(connection).to receive(:search).with(attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname, :useraccountcontrol],
                                                    filter: (~ Net::LDAP::Filter.eq("pustatus", "guest")) & Net::LDAP::Filter.eq("uid", "gsjo*")).and_return([entry])
         allow(entry).to receive(:[]).with(:uid).and_return(["gsjobs"])
         allow(entry).to receive(:[]).with(:sn).and_return(["Graduate School Jobs"])
         allow(entry).to receive(:[]).with(:pudisplayname).and_return(["Graduate School Jobs, "])
         allow(entry).to receive(:[]).with(:edupersonprincipalname).and_return(["email@princeton.edu"])
         allow(entry).to receive(:[]).with(:givenname).and_return([])
+         allow(entry).to receive(:[]).with(:useraccountcontrol).and_return(["66048"])
 
         expect { described_class.create_users_from_ldap(current_uid_start: "gsj", ldap_connection: connection) }.to change { User.count }.by(1)
         expect(User.last.uid).to eq("gsjobs")
@@ -66,22 +68,23 @@ RSpec.describe PrincetonUsers, type: :model do
         expect(User.last.given_name).to be_blank
         expect(User.last.email).to eq("email@princeton.edu")
         PrincetonUsers::CHARS_AND_NUMS.each do |char|
-          expect(connection).to have_received(:search).with(attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname],
+          expect(connection).to have_received(:search).with(attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname, :useraccountcontrol],
                                                             filter: (~ Net::LDAP::Filter.eq("pustatus", "guest")) & Net::LDAP::Filter.eq("uid", "gsj#{char}*"))
-          expect(connection).to have_received(:search).with(attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname],
+          expect(connection).to have_received(:search).with(attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname, :useraccountcontrol],
                                                             filter: (~ Net::LDAP::Filter.eq("pustatus", "guest")) & Net::LDAP::Filter.eq("uid", "gsja#{char}*"))
         end
       end
 
       it "skips the user if the email is nil" do
-        allow(connection).to receive(:search).with(attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname], filter: anything).and_return([])
-        allow(connection).to receive(:search).with(attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname],
+        allow(connection).to receive(:search).with(attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname, :useraccountcontrol], filter: anything).and_return([])
+        allow(connection).to receive(:search).with(attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname, :useraccountcontrol],
                                                    filter: (~ Net::LDAP::Filter.eq("pustatus", "guest")) & Net::LDAP::Filter.eq("uid", "gsjo*")).and_return([entry])
         allow(entry).to receive(:[]).with(:uid).and_return(["gsjobs"])
         allow(entry).to receive(:[]).with(:sn).and_return(["Graduate School Jobs"])
         allow(entry).to receive(:[]).with(:pudisplayname).and_return(["Graduate School Jobs, "])
         allow(entry).to receive(:[]).with(:edupersonprincipalname).and_return([])
         allow(entry).to receive(:[]).with(:givenname).and_return([])
+         allow(entry).to receive(:[]).with(:useraccountcontrol).and_return(["66048"])
 
         expect { described_class.create_users_from_ldap(current_uid_start: "gsj", ldap_connection: connection) }
           .to change { User.count }.by(0)
@@ -97,7 +100,8 @@ RSpec.describe PrincetonUsers, type: :model do
           sn: ["Smith"],
           givenname: ["John"],
           pudisplayname: [],
-          edupersonprincipalname: []
+          edupersonprincipalname: [],
+          useraccountcontrol: ["66048"]
         }
       end
 
@@ -113,7 +117,8 @@ RSpec.describe PrincetonUsers, type: :model do
           sn: ["Smith"],
           givenname: ["John"],
           pudisplayname: ["Smith, John"],
-          edupersonprincipalname: ["foo"]
+          edupersonprincipalname: ["foo"],
+          useraccountcontrol: ["66048"]
         }
       end
 
@@ -129,7 +134,8 @@ RSpec.describe PrincetonUsers, type: :model do
           sn: [],
           givenname: [],
           pudisplayname: [],
-          edupersonprincipalname: ["email@princeton.edu"]
+          edupersonprincipalname: ["email@princeton.edu"],
+          useraccountcontrol: ["66048"]
         }
       end
       let(:updated_ldap_person) do
@@ -138,7 +144,8 @@ RSpec.describe PrincetonUsers, type: :model do
           sn: ["Smith"],
           givenname: ["John"],
           pudisplayname: ["Smith, John"],
-          edupersonprincipalname: ["email@princeton.edu"]
+          edupersonprincipalname: ["email@princeton.edu"],
+          useraccountcontrol: ["66048"]
         }
       end
 
@@ -161,7 +168,8 @@ RSpec.describe PrincetonUsers, type: :model do
           sn: ["Smith"],
           givenname: ["John"],
           pudisplayname: ["Smith, John"],
-          edupersonprincipalname: ["email@princeton.edu"]
+          edupersonprincipalname: ["email@princeton.edu"],
+          useraccountcontrol: ["66048"]
         }
       end
 
@@ -180,7 +188,8 @@ RSpec.describe PrincetonUsers, type: :model do
           sn: ["Smith"],
           givenname: ["John"],
           pudisplayname: ["Smith, John"],
-          edupersonprincipalname: ["email@princeton.edu"]
+          edupersonprincipalname: ["email@princeton.edu"],
+          useraccountcontrol: ["66048"]
         }
       end
 
@@ -219,7 +228,9 @@ RSpec.describe PrincetonUsers, type: :model do
         sn: [],
         givenname: [],
         pudisplayname: [],
-        edupersonprincipalname: []
+        edupersonprincipalname: [],
+        useraccountcontrol: []
+
       }
     end
 

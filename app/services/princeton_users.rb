@@ -111,7 +111,11 @@ class PrincetonUsers
     def check_for_malformed_ldap_entries(ldap_person)
       uid_blank = ldap_person[:uid].blank?
       edupersonprincipalname_blank = ldap_person[:edupersonprincipalname].blank?
-      inactive_account = ldap_person[:useraccountcontrol].first.match?(INACTIVE_NETID_CODE)
+      if ldap_person[:useraccountcontrol].first.nil?
+        inactive_accout = true
+      else
+        inactive_account = ldap_person[:useraccountcontrol].first.match?(INACTIVE_NETID_CODE)
+      end
       ### ADD CHECK FOR INACTIVE ACCOUNTS
       malformed = uid_blank || edupersonprincipalname_blank || inactive_account
       malformed
