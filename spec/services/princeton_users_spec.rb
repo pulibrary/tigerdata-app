@@ -193,6 +193,23 @@ RSpec.describe PrincetonUsers, type: :model do
         expect(Rails.logger).to have_received(:warn).with("Trying to create a duplicate user for uid: oldadministrator, email: email@princeton.edu")
       end
     end
+
+    context "the ldap entry is an inactive account" do
+      let(:ldap_person) do
+        {
+          uid: [],
+          sn: ["Smith"],
+          givenname: ["John"],
+          pudisplayname: ["Smith, John"],
+          edupersonprincipalname: ["foo"],
+          useraccountcontrol: ["66050"]
+        }
+      end
+
+      it "returns nil" do
+        expect(described_class.user_from_ldap(ldap_person)).to be_nil
+      end
+    end
   end
 
   describe "#check_for_malformed_ldap_entries" do

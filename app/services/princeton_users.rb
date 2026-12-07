@@ -8,6 +8,7 @@ class PrincetonUsers
   RESEARCH_COMPUTING_USERS = %w[cbentler az3007 md1908 knight].freeze
   RDSS_DEVELOPERS = %w[bs3097 jrg5 cac9 rl3667 kl37 pp9425 jh6441].freeze
   TESTING_USERS = %w[tigerdatatester libtigerdatadev mjc12].freeze
+  INACTIVE_NETID_CODE = "66050"
 
   KNOWN_DUPLICATES = %w[oldadministrator].freeze
 
@@ -51,7 +52,7 @@ class PrincetonUsers
       if ldap_connection.bind # check our connection to ldap with a bind
         CHARS_AND_NUMS.each do |char|
           filter = (~ Net::LDAP::Filter.eq("pustatus", "guest")) & Net::LDAP::Filter.eq("uid", "#{current_uid_start}#{char}*")
-          people = ldap_connection.search(filter:, attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname]);
+          people = ldap_connection.search(filter:, attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname, :useraccountcontrol]);
           if ldap_connection.get_operation_result.message == "Success"
             people.each { |person| user_from_ldap(person) }
           else
@@ -67,7 +68,7 @@ class PrincetonUsers
 
     def create_user_from_ldap_by_uid(uid, ldap_connection: default_ldap_connection)
       filter = Net::LDAP::Filter.eq('uid', uid)
-      person = ldap_connection.search(filter:, attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname]);
+      person = ldap_connection.search(filter:, attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname, :useraccountcontrol]);
       raise TigerData::LdapError, "No user with uid #{uid} found" if person.blank? || person.empty?
       raise TigerData::LdapError, "More than one user matches supplied uid: #{uid}" if person.length > 1
       user_from_ldap(person.first)
@@ -110,7 +111,9 @@ class PrincetonUsers
     def check_for_malformed_ldap_entries(ldap_person)
       uid_blank = ldap_person[:uid].blank?
       edupersonprincipalname_blank = ldap_person[:edupersonprincipalname].blank?
-      malformed = uid_blank || edupersonprincipalname_blank
+      inactive_account = ldap_person[:useraccountcontrol].first.match?(INACTIVE_NETID_CODE)
+      ### ADD CHECK FOR INACTIVE ACCOUNTS
+      malformed = uid_blank || edupersonprincipalname_blank || inactive_account
       malformed
     end
 
