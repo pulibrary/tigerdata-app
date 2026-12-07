@@ -111,13 +111,13 @@ class PrincetonUsers
     def check_for_malformed_ldap_entries(ldap_person)
       uid_blank = ldap_person[:uid].blank?
       edupersonprincipalname_blank = ldap_person[:edupersonprincipalname].blank?
-      if ldap_person[:useraccountcontrol].first.nil?
-        inactive_account = true
-      elsif ldap_person[:uid].first.match?("libtigerdatadev") # The test account is listed as inactive, but we should not treat it as malformed
-        inactive_account = false
-      else
-        inactive_account = ldap_person[:useraccountcontrol].first.match?(INACTIVE_ACCOUNT_CODE)
-      end
+      inactive_account = if ldap_person[:useraccountcontrol].first.nil? || ldap_person[:uid].first.nil?
+                           true
+                         elsif ldap_person[:uid].first.match?("libtigerdatadev") # The test account is listed as inactive, but we should not treat it as malformed
+                           false
+                         else
+                           ldap_person[:useraccountcontrol].first.match?(INACTIVE_ACCOUNT_CODE)
+                         end
       ### ADD CHECK FOR INACTIVE ACCOUNTS
       malformed = uid_blank || edupersonprincipalname_blank || inactive_account
       malformed
