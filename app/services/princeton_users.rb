@@ -112,7 +112,9 @@ class PrincetonUsers
       uid_blank = ldap_person[:uid].blank?
       edupersonprincipalname_blank = ldap_person[:edupersonprincipalname].blank?
       if ldap_person[:useraccountcontrol].first.nil?
-        inactive_accout = true
+        inactive_account = true
+      elsif ldap_person[:uid].first.match?("libtigerdatadev") # The test account is listed as inactive, but we should not treat it as malformed
+        inactive_account = false
       else
         inactive_account = ldap_person[:useraccountcontrol].first.match?(INACTIVE_ACCOUNT_CODE)
       end
