@@ -8,7 +8,7 @@ class PrincetonUsers
   RESEARCH_COMPUTING_USERS = %w[cbentler az3007 md1908 knight].freeze
   RDSS_DEVELOPERS = %w[bs3097 jrg5 cac9 rl3667 kl37 pp9425 jh6441].freeze
   TESTING_USERS = %w[tigerdatatester libtigerdatadev mjc12].freeze
-  INACTIVE_NETID_CODE = "66050"
+  INACTIVE_ACCOUNT_CODE = "66050"
 
   KNOWN_DUPLICATES = %w[oldadministrator].freeze
 
@@ -114,7 +114,7 @@ class PrincetonUsers
       if ldap_person[:useraccountcontrol].first.nil?
         inactive_accout = true
       else
-        inactive_account = ldap_person[:useraccountcontrol].first.match?(INACTIVE_NETID_CODE)
+        inactive_account = ldap_person[:useraccountcontrol].first.match?(INACTIVE_ACCOUNT_CODE)
       end
       ### ADD CHECK FOR INACTIVE ACCOUNTS
       malformed = uid_blank || edupersonprincipalname_blank || inactive_account
