@@ -12,7 +12,7 @@ RSpec.describe ProjectImport do
         output = subject.run
         expect(output[0]).to include("Error creating project for 4894926: Invalid netid: uid2 for role Data Manager")
         expect(output[1]).to include("Error creating project for 4894935: Invalid netid: uid1 for role Data Manager")
-        expect(output[2]).to include("Error creating project for 4897938: Invalid netid: uid4 for role Data Manager")
+        expect(output[2]).to include("Error creating project for 4897938: Invalid netid: uid5 for role Data Manager")
       end.to change { Project.count }.by(0)
     end
 
@@ -31,14 +31,34 @@ RSpec.describe ProjectImport do
           expect(output[0]).to eq("Created project for 10.00000/1234-abcd")
           expect(output[1]).to eq("Created project for 10.00000/1234-efgh")
 
-          # with liberal parsing we will try to create a record, but fail due to errors in the data
-          expect(output[2]).to include("Error creating project for 4897938: Invalid netid: a dataset \\b\" for role Data Sponsor")
+          # The quotation marks in this description parse, and the data user does not.
+          expect(output[2]).to include("Error creating project for 4897938: Invalid netid: uid1;uid2 for role Data User Read Only")
         end.to change { Project.count }.by(2)
         project_metadata = ProjectMetadata.new(Project.first)
         expect(project_metadata.project_id).to eq("10.00000/1234-abcd")
+        expect(project_metadata.description).to eq("Description of project \"lynchSample\" \\n")
         expect(project_metadata.data_sponsor).to eq("uid1")
         expect(project_metadata.data_manager).to eq("uid2")
         expect(project_metadata.data_user_read_only).to eq(["uid3", "uid4"])
+        comma_project = Project.all.map { |project| ProjectMetadata.new(project) }.find { |metadata| metadata.project_id == "10.00000/1234-efgh" }
+        expect(comma_project.description).to eq("Description, of project GeophysicsSample2 01014")
+      end
+
+      it "imports a description that contains a comma and a quotation mark" do
+        csv_data = [
+          ProjectExportCsv::HEADER,
+          '3204314671,/princeton/tigerdata/quoted,princeton,tigerdataapp,13-Nov-2024 14:04:17,500000000000,data,//princeton/tigerdata/quoted,"Quoted title","Description of project "data-test", still",uid1,uid2,"uid3,uid4","23100",10.00000/quote-comma'
+        ].join("\n")
+
+        output = described_class.new(csv_data).run
+
+        expect(output).to eq(["Created project for 10.00000/quote-comma"])
+        project_metadata = ProjectMetadata.new(Project.last)
+        expect(project_metadata.description).to eq('Description of project "data-test", still')
+        expect(project_metadata.data_sponsor).to eq("uid1")
+        expect(project_metadata.data_manager).to eq("uid2")
+        expect(project_metadata.data_user_read_only).to eq(["uid3", "uid4"])
+        expect(project_metadata.project_directory).to eq("/princeton/tigerdata/quoted")
       end
 
       it "only imports the projects once" do
