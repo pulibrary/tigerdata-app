@@ -36,7 +36,8 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
       flash.alert = "You are not a recognized CAS user."
     else
       # current_user.mediaflux_login(token, session, token_type: "oauth")
-      byebug
+      # byebug
+      result = Mediaflux::ApplicationLogonRequest.new.resolve
       sign_in_and_redirect @user, event: :authentication # this will throw if @user is not activated
     end
   end

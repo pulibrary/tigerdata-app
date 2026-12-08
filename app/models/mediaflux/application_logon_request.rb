@@ -9,14 +9,14 @@ module Mediaflux
     end
 
 
-    def initialize(domain: self.class.mediaflux_domain, user: self.class.mediaflux_user, password: self.class.mediaflux_password, identity_token: nil, token_type: nil)
-      @domain = domain
-      @user = user
-      @password = password
-      @identity_token = identity_token
-      @token_type = token_type
-      super()
-    end
+    # def initialize(domain: self.class.mediaflux_domain, user: self.class.mediaflux_user, password: self.class.mediaflux_password, identity_token: nil, token_type: nil)
+    #   @domain = domain
+    #   @user = user
+    #   @password = password
+    #   @identity_token = identity_token
+    #   @token_type = token_type
+    #   super()
+    # end
 
     # Authenticates the Mediaflux API using the credentials set within the Rails configuration,
     # and set the token for the API session if the request has not already been resolved
@@ -49,8 +49,8 @@ module Mediaflux
       super do |xml|
         xml.args do
           xml.provider "princeton-entra"
-          xml.parent.set_attribute("success-uri", Rails.application.routes.url_helpers.mediaflux_entra_url)
-          xml.parent.set_attribute("failure-uri", Rails.application.routes.url_helpers.mediaflux_entra_url)
+          xml.parent.set_attribute("success-uri", "http://localhost:3000/mediaflux-entra")
+          xml.parent.set_attribute("failure-uri", "http://localhost:3000/mediaflux-entra")
         end
       end
     end

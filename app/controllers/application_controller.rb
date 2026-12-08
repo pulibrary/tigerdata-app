@@ -19,7 +19,8 @@ class ApplicationController < ActionController::Base
     if session[:cas_validation_url].present? && session[:cas_login_url].present?
       mediaflux_passthru_path
     else
-      user_cas_omniauth_authorize_path
+      # user_cas_omniauth_authorize_path
+      root_path
     end
     # "/users/#{@user.id}"
   end
