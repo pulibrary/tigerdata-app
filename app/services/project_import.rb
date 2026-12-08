@@ -1,5 +1,3 @@
-require "csv"
-
 class ProjectImport
   attr_accessor :csv_data, :test_run
 
@@ -12,14 +10,13 @@ class ProjectImport
     report = Mediaflux::ProjectReport.new(session_token: mediaflux_session)
     return [report.response_error[:message]] if report.error?
 
-    importer = self.new(report.csv_data.gsub("\r\n", ""))
+    importer = self.new(report.csv_data)
     importer.run
   end
 
   def run
     output = []
-    mediaflux_projects = CSV.new(csv_data, headers: true, liberal_parsing: true)
-    mediaflux_projects.each do |project_metadata|
+    ProjectExportCsv.rows(csv_data).each do |project_metadata|
       project_id = project_metadata["projectID"]
       existing_project = Project.where("metadata_json @> ?", JSON.dump(project_id:))
       if existing_project.count > 0
@@ -47,8 +44,8 @@ class ProjectImport
       end
     end
     output
-  rescue CSV::MalformedCSVError => error
-    ["Error parsing response #{csv_data.to_s.slice(0, 200)} error: #{error}"]
+  rescue ProjectExportCsv::ParseError => error
+    ["Error parsing response #{error}"]
   end
 
   private
