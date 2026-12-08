@@ -57,6 +57,7 @@ Rails.application.routes.draw do
   put "edit_new_project_request/:id", to: "edit_new_project_request#update"
 
   mount ActionCable.server => "/cable"
+  get "mediaflux-entra", to: "users/mediaflux_callbacks#entra", as: :mediaflux_entra
   get "mediaflux_extra", to: "users/mediaflux_callbacks#cas", as: :mediaflux_extra
   get "mediaflux_passthru", to: "users/mediaflux_callbacks#passthru", as: :mediaflux_passthru
 
