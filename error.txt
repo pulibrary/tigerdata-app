@@ -1,0 +1,4 @@
+Error creating project for 1059: Invalid netid: mjc12 for role Data Manager;Invalid netid: mjc12 for role Data Sponsor
+Error creating project for 1335: Invalid netid: eparham for role Data Manager;Invalid netid: eparham for role Data Sponsor
+Error creating project for 1348: Invalid netid: mjc12 for role Data Manager;Invalid netid: mjc12 for role Data Sponsor
+Error creating project for 1601: Invalid netid: mjc12 for role Data Manager;Invalid netid: mjc12 for role Data Sponsor

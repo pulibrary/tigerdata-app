@@ -1,0 +1,69 @@
+# Run these steps from Aterm to create a project in Mediaflux with its related components
+
+      # Create the root namespace (OPTIONAL)
+      asset.namespace.create :namespace /td-demo-001/dev
+
+      # Create the parent namespace (OPTIONAL)
+      asset.namespace.create :namespace /td-demo-001/dev/tigerdataNS
+
+      # Create the parent collection (OPTIONAL)
+      asset.create
+        :namespace /td-demo-001/dev
+        :name tigerdata
+        :collection -unique-name-index true -contained-asset-index true -cascade-contained-asset-index true true
+        :type "application/arc-asset-collection"
+
+
+      # Create the namespace for the project
+      asset.namespace.create :namespace /td-demo-001/dev/tigerdataNS/test8NS
+
+      # Create the collection asset for the project
+      asset.create
+        :pid path=/td-demo-001/dev/tigerdata
+        :namespace /td-demo-001/dev/tigerdataNS/test8NS
+        :name test8
+        :collection -unique-name-index true -contained-asset-index true -cascade-contained-asset-index true true
+        :type "application/arc-asset-collection"
+        :meta <
+          :tigerdata:project <
+            :ProjectDirectory "test8"
+            :Title "test8"
+            :Description ""
+            :Status "approved"
+            :DataSponsor "cac9"
+            :DataManager "cac9"
+            :Department "RDSS"
+            
+            :CreatedOn " 3-DEC-2024 17:00:16"
+            :CreatedBy "cac9"
+            :ProjectID "10.34770/tbd"
+            :StorageCapacity < :Size 500 :Unit "GB" >
+            :Performance "Standard"
+            :ProjectPurpose "Research"
+            :Submission < :RequestedBy "cac9" :RequestDateTime " 3-DEC-2024 17:00:16" >
+            :SchemaVersion "0.6.1"
+          >
+        >
+        :quota <
+          :allocation 500 GB
+          :description "Project Quota"
+        >
+
+
+    # Define accumulator for file count
+    asset.collection.accumulator.add
+      :id path=/td-demo-001/dev/tigerdata/test8
+      :cascade true
+      :accumulator <
+        :name test8-count
+        :type collection.asset.count
+      >
+
+    # Define accumulator for total file size
+    asset.collection.accumulator.add
+      :id path=/td-demo-001/dev/tigerdata/test8
+      :cascade true
+      :accumulator <
+      :name test8-size
+        :type content.all.size
+      >

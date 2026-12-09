@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<request>
+  <service name="asset.query" session="5qC5BCxsLnhryTKk69fwPOw5X6qIlCxa/7/6596">
+    <args>
+      <where>xpath(tigerdata:project/Title) contains-all ignore-case 'juice apple'</where>
+      <action>get-values</action>
+      <xpath ename="name">name</xpath>
+      <xpath ename="path">path</xpath>
+      <xpath ename="total-size">content/@total-size</xpath>
+      <xpath ename="mtime">mtime</xpath>
+      <xpath ename="collection">@collection</xpath>
+    </args>
+  </service>
+</request>

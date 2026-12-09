@@ -15,7 +15,8 @@ class Users::MediafluxCallbacksController < ApplicationController
   end
 
   def entra
-    byebug
-    puts "entra session: #{session.inspect}"
+    token = params["__login.token"]
+    current_user.mediaflux_login(token, session, token_type: "oauth")
+    redirect_to(session["original_path"] || dashboard_path)
   end
 end

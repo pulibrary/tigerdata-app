@@ -1,0 +1,3 @@
+uid,email,given_name,family_name,display_name,eligible_sponsor,eligible_manager,superuser,sysadmin,tester_trainer,DateAdded,AddedBy,Notes
+zh5317,,,,,,,,,,2025-04-14,ImportProcess,"Capacity Early Adopter"
+duffy,,,,,TRUE,TRUE,,,,2025-04-14,ImportProcess,"Capacity Early Adopter"

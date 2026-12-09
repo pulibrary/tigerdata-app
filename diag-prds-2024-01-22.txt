@@ -1,0 +1,199 @@
+== diagnostic: uname -a ==
+Linux prds-dataspace-endpoint1 5.4.0-169-generic #187-Ubuntu SMP Thu Nov 23 14:52:28 UTC 2023 x86_64 x86_64 x86_64 GNU/Linux
+== diagnostic: sestatus ==
+sestatus was not found in the PATH
+== diagnostic: ifconfig ==
+ifconfig was not found in the PATH
+== diagnostic: func:get_fqdn() ==
+prds-dataspace-endpoint1
+== diagnostic: func:cat(/etc/os-release) ==
+cat /etc/os-release
+  NAME="Ubuntu"
+  VERSION="20.04.6 LTS (Focal Fossa)"
+  ID=ubuntu
+  ID_LIKE=debian
+  PRETTY_NAME="Ubuntu 20.04.6 LTS"
+  VERSION_ID="20.04"
+  HOME_URL="https://www.ubuntu.com/"
+  SUPPORT_URL="https://help.ubuntu.com/"
+  BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+  PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+  VERSION_CODENAME=focal
+  UBUNTU_CODENAME=focal
+
+== diagnostic: func:cat(/var/lib/globus-connect-server/info.json) ==
+cat /var/lib/globus-connect-server/info.json
+  {
+      "manager_version": "5.4.71",
+      "api_version": "1.25.0",
+      "client_id": "19c2f1b6-ddf3-4fdd-83ee-c750a2d88c9e",
+      "endpoint_id": "19c2f1b6-ddf3-4fdd-83ee-c750a2d88c9e",
+      "domain_name": "02689.a567.data.globus.org",
+      "DATA_TYPE": "info#1.0.0"
+  }
+== diagnostic: func:user_is_logged_in() ==
+False
+== diagnostic: globus-gridftp-server --version ==
+== diagnostic: func:get_info_uri() ==
+https://02689.a567.data.globus.org/api/info
+== diagnostic: func:resolve_nodes() ==
+Domain 02689.a567.data.globus.org resolves to 52.91.144.13, 54.226.248.201
+== diagnostic: func:contact_info_uri() ==
+54.226.248.201: {
+  "DATA_TYPE": "info#1.0.0",
+  "api_version": "1.25.0",
+  "client_id": "19c2f1b6-ddf3-4fdd-83ee-c750a2d88c9e",
+  "domain_name": "02689.a567.data.globus.org",
+  "endpoint_id": "19c2f1b6-ddf3-4fdd-83ee-c750a2d88c9e",
+  "manager_version": "5.4.71"
+}
+52.91.144.13: {
+  "DATA_TYPE": "info#1.0.0",
+  "api_version": "1.25.0",
+  "client_id": "19c2f1b6-ddf3-4fdd-83ee-c750a2d88c9e",
+  "domain_name": "02689.a567.data.globus.org",
+  "endpoint_id": "19c2f1b6-ddf3-4fdd-83ee-c750a2d88c9e",
+  "manager_version": "5.4.71"
+}
+== diagnostic: func:contact_gcs_data_service() ==
+ok
+== diagnostic: getent passwd gcsweb ==
+gcsweb:x:111:114::/var/lib/globus-connect-server/gcs-manager:/usr/sbin/nologin
+== diagnostic: getent passwd globusoidc ==
+globusoidc:x:112:115::/var/lib/globusoidc:/usr/sbin/nologin
+== diagnostic: systemctl status apache2 --no-pager --lines 10 ==
+● apache2.service - The Apache HTTP Server
+     Loaded: loaded (/lib/systemd/system/apache2.service; enabled; vendor preset: enabled)
+     Active: active (running) since Tue 2024-01-09 11:59:51 UTC; 1 weeks 6 days ago
+       Docs: https://httpd.apache.org/docs/2.4/
+    Process: 634 ExecStart=/usr/sbin/apachectl start (code=exited, status=0/SUCCESS)
+    Process: 74211 ExecReload=/usr/sbin/apachectl graceful (code=exited, status=0/SUCCESS)
+   Main PID: 760 (apache2)
+      Tasks: 64 (limit: 9303)
+     Memory: 27.9M
+     CGroup: /system.slice/apache2.service
+             ├─  760 /usr/sbin/apache2 -k start
+             ├─76959 /usr/sbin/apache2 -k start
+             └─76960 /usr/sbin/apache2 -k start
+
+Jan 19 00:00:36 prds-dataspace-endpoint1 systemd[1]: Reloaded The Apache HTTP Server.
+Jan 20 00:00:28 prds-dataspace-endpoint1 systemd[1]: Reloading The Apache HTTP Server.
+Jan 20 00:00:28 prds-dataspace-endpoint1 apachectl[64209]: AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 127.0.1.1. Set the 'ServerName' directive globally to suppress this message
+Jan 20 00:00:28 prds-dataspace-endpoint1 systemd[1]: Reloaded The Apache HTTP Server.
+Jan 21 00:00:28 prds-dataspace-endpoint1 systemd[1]: Reloading The Apache HTTP Server.
+Jan 21 00:00:28 prds-dataspace-endpoint1 apachectl[68978]: AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 127.0.1.1. Set the 'ServerName' directive globally to suppress this message
+Jan 21 00:00:28 prds-dataspace-endpoint1 systemd[1]: Reloaded The Apache HTTP Server.
+Jan 22 00:00:28 prds-dataspace-endpoint1 systemd[1]: Reloading The Apache HTTP Server.
+Jan 22 00:00:28 prds-dataspace-endpoint1 apachectl[74215]: AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 127.0.1.1. Set the 'ServerName' directive globally to suppress this message
+Jan 22 00:00:28 prds-dataspace-endpoint1 systemd[1]: Reloaded The Apache HTTP Server.
+== diagnostic: systemctl status gcs_manager --no-pager --lines 10 ==
+● gcs_manager.service - GCS Manager WSGI Service
+     Loaded: loaded (/lib/systemd/system/gcs_manager.service; enabled; vendor preset: enabled)
+     Active: active (running) since Tue 2024-01-09 11:59:58 UTC; 1 weeks 6 days ago
+TriggeredBy: ● gcs_manager.socket
+   Main PID: 642 (gunicorn)
+     Status: "Gunicorn arbiter booted"
+      Tasks: 5 (limit: 9303)
+     Memory: 333.8M
+     CGroup: /system.slice/gcs_manager.service
+             ├─ 642 /opt/globus/bin/python3 /opt/globus/bin/gunicorn --workers 4 --preload api_app -t 120
+             ├─1228 /opt/globus/bin/python3 /opt/globus/bin/gunicorn --workers 4 --preload api_app -t 120
+             ├─1229 /opt/globus/bin/python3 /opt/globus/bin/gunicorn --workers 4 --preload api_app -t 120
+             ├─1230 /opt/globus/bin/python3 /opt/globus/bin/gunicorn --workers 4 --preload api_app -t 120
+             └─1232 /opt/globus/bin/python3 /opt/globus/bin/gunicorn --workers 4 --preload api_app -t 120
+
+Jan 09 11:59:50 prds-dataspace-endpoint1 systemd[1]: Starting GCS Manager WSGI Service...
+Jan 09 11:59:58 prds-dataspace-endpoint1 gunicorn[642]: [2024-01-09 11:59:58 +0000] [642] [INFO] Starting gunicorn 20.1.0
+Jan 09 11:59:58 prds-dataspace-endpoint1 gunicorn[642]: [2024-01-09 11:59:58 +0000] [642] [INFO] Listening at: unix:/run/gcs_manager.sock (642)
+Jan 09 11:59:58 prds-dataspace-endpoint1 gunicorn[642]: [2024-01-09 11:59:58 +0000] [642] [INFO] Using worker: sync
+Jan 09 11:59:58 prds-dataspace-endpoint1 systemd[1]: Started GCS Manager WSGI Service.
+Jan 09 11:59:58 prds-dataspace-endpoint1 gunicorn[1228]: [2024-01-09 11:59:58 +0000] [1228] [INFO] Booting worker with pid: 1228
+Jan 09 11:59:58 prds-dataspace-endpoint1 gunicorn[1229]: [2024-01-09 11:59:58 +0000] [1229] [INFO] Booting worker with pid: 1229
+Jan 09 11:59:58 prds-dataspace-endpoint1 gunicorn[1230]: [2024-01-09 11:59:58 +0000] [1230] [INFO] Booting worker with pid: 1230
+Jan 09 11:59:58 prds-dataspace-endpoint1 gunicorn[1232]: [2024-01-09 11:59:58 +0000] [1232] [INFO] Booting worker with pid: 1232
+== diagnostic: systemctl status gcs_manager.socket --no-pager --lines 10 ==
+● gcs_manager.socket - GCS Manager socket
+     Loaded: loaded (/lib/systemd/system/gcs_manager.socket; enabled; vendor preset: enabled)
+     Active: active (running) since Tue 2024-01-09 11:59:50 UTC; 1 weeks 6 days ago
+   Triggers: ● gcs_manager.service
+     Listen: /run/gcs_manager.sock (Stream)
+      Tasks: 0 (limit: 9303)
+     Memory: 68.0K
+     CGroup: /system.slice/gcs_manager.socket
+
+Jan 09 11:59:49 prds-dataspace-endpoint1 systemd[1]: Starting GCS Manager socket.
+Jan 09 11:59:50 prds-dataspace-endpoint1 systemd[1]: Listening on GCS Manager socket.
+== diagnostic: systemctl status gcs_manager_assistant --no-pager --lines 10 ==
+● gcs_manager_assistant.service - GCS Manager Assistant Service
+     Loaded: loaded (/lib/systemd/system/gcs_manager_assistant.service; enabled; vendor preset: enabled)
+     Active: active (running) since Tue 2024-01-09 11:59:50 UTC; 1 weeks 6 days ago
+   Main PID: 645 (globus-connect-)
+      Tasks: 3 (limit: 9303)
+     Memory: 144.4M
+     CGroup: /system.slice/gcs_manager_assistant.service
+             └─645 /opt/globus/bin/python3 /opt/globus/bin/globus-connect-server assistant
+
+Jan 09 11:59:50 prds-dataspace-endpoint1 systemd[1]: Started GCS Manager Assistant Service.
+Jan 09 11:59:59 prds-dataspace-endpoint1 globus-connect-server[645]: 2024-01-09T11:59:59+0000 graphql_exception: gcs_request_id=None graphql_request_id=b959be23-f1fe-45a5-93a3-1fe62eb611a8 error=CONFLICT message="Object 19c2f1b6-ddf3-4fdd-83ee-c750a2d88c9e is has changed"
+Jan 09 11:59:59 prds-dataspace-endpoint1 globus-connect-server[645]: 2024-01-09T11:59:59+0000 Unable to update fingerprint: (GraphQLError(...), 'Object 19c2f1b6-ddf3-4fdd-83ee-c750a2d88c9e is has changed')
+Jan 12 11:59:58 prds-dataspace-endpoint1 globus-connect-server[645]: 2024-01-12T11:59:58+0000 Error acquiring lease: Lease is owned by ba40ba9b-3de2-4806-b3be-a61d65a14799 until 2024-01-12 23:59:54.040299+00:00
+== diagnostic: systemctl status globus-gridftp-server --no-pager --lines 10 ==
+● globus-gridftp-server.service - Globus Connect GridFTP Service
+     Loaded: loaded (/lib/systemd/system/globus-gridftp-server.service; enabled; vendor preset: enabled)
+     Active: active (running) since Tue 2024-01-09 11:59:50 UTC; 1 weeks 6 days ago
+    Process: 646 ExecStart=/usr/sbin/globus-gridftp-server -S -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid (code=exited, status=0/SUCCESS)
+   Main PID: 728 (globus-gridftp-)
+      Tasks: 1 (limit: 9303)
+     Memory: 13.7M
+     CGroup: /system.slice/globus-gridftp-server.service
+             └─728 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path /
+
+Jan 09 11:59:50 prds-dataspace-endpoint1 systemd[1]: Starting Globus Connect GridFTP Service...
+Jan 09 11:59:50 prds-dataspace-endpoint1 systemd[1]: Started Globus Connect GridFTP Service.
+= check running_as_root:True =
+== diagnostic: func:cat(/etc/gridftp.conf) ==
+cat /etc/gridftp.conf
+  # Configuration override for the globus-connect-gridftp-server. Any entries in
+  # this file override values configured by GCS. Use care when adding
+  # configuration here
+
+== diagnostic: func:cat(/etc/gridftp.d/*) ==
+cat /etc/gridftp.d/globus-connect-server
+  auth_level 19
+  port_range "50000,51000"
+
+  data_interface "54.226.248.201"
+  combined_data_node 1
+  ipc_uds_path "/var/run/globus-connect-server/ipc"
+  control_uds_path /var/run/globus-connect-server/control
+  port -1
+  ipc_port -1
+  control_tls 1
+  allow_from "54.237.254.192/29,2600:1f28:14::/62"
+  threads 1
+  config_keyfile "/var/lib/globus-connect-server/gcs-manager/gridftp-key"
+  config_uri "https://02689.a567.data.globus.org/api/private/gridftp_login"
+  config_unix_socket "/run/gcs_manager.sock"
+  sharing_dn "/C=US/O=Globus Consortium/OU=Globus Online/OU=Transfer User/CN=__transfer__"
+  $X509_CERT_DIR "/var/lib/globus-connect-server/grid-security/certificates"
+  $X509_VHOST_CRED_DIR "/var/lib/globus-connect-server/gcs-manager/etc/domains"
+  log_audit "/var/log/gridftp-audit.log"
+  log_single "/var/log/gridftp.log"
+  log_level ERROR,WARN
+
+cat /etc/gridftp.d/globus-connect-server-package
+  version_tag GCS-5.4.71
+  uds_owner www-data
+  $GLOBUS_GSSAPI_VHOST_CRED_OWNER gcsweb
+  $GLOBUS_GSSAPI_MIN_TLS_PROTOCOL TLS1_2_VERSION
+
+== diagnostic: ls -l /var/lib/globusoidc ==
+total 4
+drwxrws--- 3 gcsweb globusoidc 4096 Apr 24  2023 globus-oidc
+== diagnostic: ls -l /var/lib/globus-connect-server/gcs-manager ==
+total 280
+drwxr-xr-x 5 root   root     4096 Apr 24  2023 etc
+-rw------- 1 gcsweb gcsweb 266240 Jan 22 10:59 gcs54.db
+-rw------- 1 gcsweb gcsweb     22 Jan 22 15:39 gridftp-key
+-rw------- 1 gcsweb gcsweb     22 Jan 22 15:39 gridftp-key.old
+drwxr-xr-x 2 gcsweb gcsweb   4096 Apr 24  2023 locks

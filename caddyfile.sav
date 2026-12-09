@@ -1,0 +1,7 @@
+http://localhost:8890 {
+	bind 127.0.0.1
+	reverse_proxy localhost:8888 {
+		header_up Host 0.0.0.0:8888
+		header_down Location http://0.0.0.0:8888 http://localhost:8890
+	}
+}

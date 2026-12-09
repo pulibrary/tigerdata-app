@@ -1,0 +1,6 @@
+Error creating project for 1144711338: Invalid netid: rit for role Data Manager;Invalid netid: fellbaum for role Data Sponsor
+Error creating project for 1147715041: Invalid netid: ebaring for role Data Sponsor;Invalid netid: jw6040 for role Data User Read Only;Invalid netid: bn2409 for role Data User Read Only
+Error creating project for 1147715344: Invalid netid: csm7 for role Data Manager;Invalid netid: csm7 for role Data Sponsor;Invalid netid: vd9462 for role Data User Read Only;Invalid netid: yhaba for role Data User Read Only
+Error creating project for 1149567649: Invalid netid: al1184 for role Data Sponsor
+Error creating project for 1152592605: Invalid netid: oo5056 for role Data User Read Only;Invalid netid: mo6344 for role Data User Read Only
+Error creating project for 1152592661: Invalid netid: oo5056 for role Data User Read Only;Invalid netid: mo6344 for role Data User Read Only
