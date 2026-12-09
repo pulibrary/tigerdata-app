@@ -1,12 +1,11 @@
 # frozen_string_literal: true
 
 # Converts the cas token into a user
-class UserFromEntraAttributes <  Dry::Operation
-
+class UserFromEntraAttributes < Dry::Operation
   def call(access_token:)
     uid = step parse_entra_uid(access_token)
     current_user = step existing_user(uid:)
-    user_attributes = step user_from_token(uid:, current_user:, access_token:)
+    step user_from_token(uid:, current_user:, access_token:)
   end
 
   private
@@ -14,7 +13,7 @@ class UserFromEntraAttributes <  Dry::Operation
   def existing_user(uid:)
     user = User.find_by(uid: uid)
     if user.nil?
-      return( Failure(:user_not_found, "User with uid #{uid} not found") ) 
+      return Failure(:user_not_found, "User with uid #{uid} not found")
     end
     Success(user)
   end
@@ -26,7 +25,7 @@ class UserFromEntraAttributes <  Dry::Operation
       current_user.display_name = access_token.extra.raw_info.name || uid
       current_user.save!
     end
-    return Success(current_user)
+    Success(current_user)
   end
 
   def parse_entra_uid(access_token)
@@ -34,6 +33,6 @@ class UserFromEntraAttributes <  Dry::Operation
 
     email = access_token.extra.raw_info.unique_name
     uid = email.split('@princeton.edu').first
-    return Success(uid)
+    Success(uid)
   end
 end

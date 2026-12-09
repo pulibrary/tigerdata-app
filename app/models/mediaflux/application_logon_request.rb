@@ -8,7 +8,6 @@ module Mediaflux
       "authentication.provider.client.logon"
     end
 
-
     # @return [String] the URL to redirect the user to for authentication with Mediaflux
     def redirect_url
       @redirect_url ||= response_redirect_url
@@ -38,10 +37,10 @@ module Mediaflux
       super do |xml|
         xml.args do
           xml.provider "princeton-entra"
-          xml.send("success-uri") do
+          xml.send(:'success-uri') do
             xml.text(Rails.application.routes.url_helpers.mediaflux_entra_url)
           end
-          xml.send("failure-uri") do
+          xml.send(:'failure-uri') do
             xml.text(Rails.application.routes.url_helpers.mediaflux_entra_url)
           end
         end

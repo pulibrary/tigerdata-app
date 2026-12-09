@@ -38,8 +38,8 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
       # current_user.mediaflux_login(token, session, token_type: "oauth")
       req = Mediaflux::ApplicationLogonRequest.new
       req.resolve
-      session[:entra_redirect_url] = req.redirect_url
-      scope    = Devise::Mapping.find_scope!(@user)
+
+      scope = Devise::Mapping.find_scope!(@user)
       sign_in(scope, @user, event: :authentication)
       redirect_to req.redirect_url, allow_other_host: true
     end

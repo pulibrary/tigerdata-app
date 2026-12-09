@@ -56,6 +56,12 @@ class ApplicationController < ActionController::Base
   rescue ActionView::Template::Error, Mediaflux::SessionExpired => e
     raise unless e.is_a?(Mediaflux::SessionExpired) || e.cause.is_a?(Mediaflux::SessionExpired)
     if session[:active_web_user] || file_listing_action?
+      # TODO: - redirect for Entra if that flag is set
+      # req = Mediaflux::ApplicationLogonRequest.new
+      # req.resolve
+      # session[:original_path] = request.path
+      # redirect_to req.redirect_url, allow_other_host: true
+
       redirect_to mediaflux_passthru_path(path: request.path)
     elsif session_error_handler
       retry
