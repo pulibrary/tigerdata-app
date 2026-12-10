@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Users::MediafluxCallbacksController < ApplicationController
+  skip_before_action :authenticate_user!, only: [:entra]
+
   def passthru
     session[:original_path] = params["path"]
     redirect_to session[:cas_login_url], allow_other_host: true
@@ -16,8 +18,11 @@ class Users::MediafluxCallbacksController < ApplicationController
 
   def entra
     token = params["__login.token"]
-    current_user.mediaflux_login(token, session, token_type: "oauth")
-    # TODO: we should do the onmiauth sign_in here after the session is complete
+
+    @user = User.find_by(uid: session["application_user"])
+    @user.mediaflux_login(token, session, token_type: "oauth")
+    scope = Devise::Mapping.find_scope!(@user)
+    sign_in(scope, @user, event: :authentication)
     redirect_to(session["original_path"] || dashboard_path)
   rescue StandardError => e
     if e.message.start_with?("Invalid Logon")

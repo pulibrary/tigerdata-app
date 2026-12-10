@@ -16,6 +16,7 @@ class ApplicationController < ActionController::Base
   end
 
   def after_sign_in_path_for(_resource)
+    byebug
     mediaflux_passthru_path
     # "/users/#{@user.id}"
   end
