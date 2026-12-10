@@ -1,0 +1,7 @@
+Error creating project for 1078466895: Invalid netid: efeibush for role Data Manager;Invalid netid: gc6782 for role Data Sponsor;Invalid netid: csimao for role Data User Read Only;Invalid netid: wguthe for role Data User Read Only
+Error creating project for 1083553810: Invalid netid: xh2892 for role Data Manager;Invalid netid: ebouzeid for role Data Sponsor
+Error creating project for 1089856065: Invalid netid: mbrynild for role Data Sponsor
+Error creating project for 1091921255: Invalid netid: iaksay for role Data Sponsor
+Error creating project for 1092059590: Invalid netid: ldeike for role Data Manager;Invalid netid: ldeike for role Data Sponsor
+Error creating project for 1092059591: Invalid netid: ldeike for role Data Manager;Invalid netid: ldeike for role Data Sponsor
+Error creating project for 1092669226: Invalid netid: yazdani for role Data Manager;Invalid netid: yazdani for role Data Sponsor`

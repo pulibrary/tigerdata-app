@@ -20,6 +20,31 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
     end
   end
 
+  def entra_id
+    access_token = request.env["omniauth.auth"]
+    @user = User.from_entra_id(access_token)
+    session[:cas_login_url] = nil
+    session[:cas_validation_url] = nil
+
+    if @user.nil? && access_token&.provider == "cas"
+      Rails.logger.warn "User from CAS with netid #{access_token&.uid} was not found. Provider: cas"
+      redirect_to help_path
+      flash.notice = "You can not be signed in at this time."
+    elsif @user.nil?
+      Rails.logger.warn "User from CAS with netid #{access_token&.uid} was not found. Provider: #{access_token&.provider}"
+      redirect_to root_path
+      flash.alert = "You are not a recognized CAS user."
+    else
+      # current_user.mediaflux_login(token, session, token_type: "oauth")
+      req = Mediaflux::ApplicationLogonRequest.new
+      req.resolve
+
+      scope = Devise::Mapping.find_scope!(@user)
+      sign_in(scope, @user, event: :authentication)
+      redirect_to req.redirect_url, allow_other_host: true
+    end
+  end
+
   private
 
   def set_cas_session

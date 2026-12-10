@@ -1,0 +1,700 @@
+[32m[Coveralls] Set up the SimpleCov formatter.[0m
+[32m[Coveralls] Using SimpleCov's 'rails' settings.[0m
+Run options: include {:locations=>{"./spec/system/users_spec.rb"=>[45]}}
+
+Randomized with seed 13296
+.
+
+1 deprecation warning total
+
+Finished in 15.7 seconds (files took 3.98 seconds to load)
+1 example, 0 failures
+
+Randomized with seed 13296
+
+Coverage report generated for RSpec to /Users/colec/projects/tiger-data-app/coverage.
+Line Coverage: 8.35% (339 / 4061)
+Measure Mode: wall_time
+Thread ID: 5560
+Fiber ID: 5540
+Total: 19.703869
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+  5.34      3.800     1.051     0.001     2.748     2779  *<Module::Kernel>#no_warning_require 
+  4.61      0.908     0.908     0.000     0.000        2   Kernel#`                       
+  3.21     14.879     0.632    14.247     0.000       25   IO#wait_readable               
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 5560
+Fiber ID: 7800
+Total: 19.125336
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 25260
+Fiber ID: 25240
+Total: 16.246408
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+  2.47     16.246     0.401    15.845     0.000        2   Kernel#sleep                   
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 27540
+Fiber ID: 27520
+Total: 15.641517
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 28600
+Fiber ID: 28580
+Total: 15.542990
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 28640
+Fiber ID: 28620
+Total: 15.493089
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 28680
+Fiber ID: 28660
+Total: 15.493063
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+  6.79     15.492     1.051    14.441     0.000       12   Kernel#sleep                   
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 28720
+Fiber ID: 28700
+Total: 15.493038
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 28760
+Fiber ID: 28740
+Total: 15.493007
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 28800
+Fiber ID: 28780
+Total: 15.435475
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 28880
+Fiber ID: 28860
+Total: 15.420062
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 28920
+Fiber ID: 28900
+Total: 15.420003
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 28980
+Fiber ID: 28960
+Total: 14.358657
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 44300
+Fiber ID: 44280
+Total: 14.188393
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+ 47.97      6.806     6.806     0.000     0.000       17   <Module::SassC::Native>#compile_data_context 
+ 27.36      5.374     3.882     1.492     0.000      465   IO#read                        
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 44340
+Fiber ID: 44320
+Total: 14.188167
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 44380
+Fiber ID: 44360
+Total: 14.187915
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 44420
+Fiber ID: 44400
+Total: 14.187761
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 44460
+Fiber ID: 44440
+Total: 14.187559
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 44500
+Fiber ID: 44480
+Total: 14.187424
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 44540
+Fiber ID: 44520
+Total: 14.187278
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 44580
+Fiber ID: 44560
+Total: 14.187122
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 44620
+Fiber ID: 44600
+Total: 14.186988
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 44660
+Fiber ID: 44640
+Total: 14.186873
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 45740
+Fiber ID: 45720
+Total: 0.730830
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+ 26.19      0.426     0.191     0.234     0.000        8   IO#wait_readable               
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 45780
+Fiber ID: 45760
+Total: 0.730386
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+
+Measure Mode: wall_time
+Thread ID: 5560
+Fiber ID: 46240
+Total: 0.252057
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name                           location
+
+* recursively called methods
+
+Columns are:
+
+  %self     - The percentage of time spent by this method relative to the total time in the entire program.
+  total     - The total time spent by this method and its children.
+  self      - The time spent by this method.
+  wait      - The time this method spent waiting for other threads.
+  child     - The time spent by this method's children.
+  calls     - The number of times this method was called.
+  name      - The name of the method.
+  location  - The location of the method.
+
+The interpretation of method names is:
+
+  * MyObject#test - An instance method "test" of the class "MyObject"
+  * <Object:MyObject>#test - The <> characters indicate a method on a singleton class.
+

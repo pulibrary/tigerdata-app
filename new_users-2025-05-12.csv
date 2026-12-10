@@ -1,0 +1,12 @@
+uid,email,given_name,family_name,display_name,eligible_sponsor,eligible_manager,superuser,sysadmin,tester_trainer,DateAdded,AddedBy,Notes
+oblinsky,,,,,TRUE,TRUE,,,,2025-05-12,ImportProcess,"Capacity Early Adopter"
+tgreco,,,,,,TRUE,,,,2025-05-12,ImportProcess,"Capacity Early Adopter"
+icristea,,,,,TRUE,,,,,2025-05-12,ImportProcess,"Capacity Early Adopter"
+wbakr,,,,,TRUE,TRUE,,,,2025-05-12,ImportProcess,"Capacity Early Adopter"
+anatoly,,,,,TRUE,TRUE,,,,2025-05-12,ImportProcess,"Capacity Early Adopter"
+sg6027,,,,,,,,,,2025-05-12,ImportProcess,"Capacity Early Adopter"
+jp5375,,,,,,,,,,2025-05-12,ImportProcess,"Capacity Early Adopter"
+kicinski,,,,,TRUE,TRUE,,,,2025-05-12,ImportProcess,"Capacity Early Adopter"
+npo,,,,,TRUE,TRUE,,,,2025-05-12,ImportProcess,"Capacity Early Adopter"
+tc3433,,,,,,TRUE,,,,2025-05-12,ImportProcess,"Capacity Early Adopter"
+dhopkins,,,,,TRUE,,,,,2025-05-12,ImportProcess,"Capacity Early Adopter"

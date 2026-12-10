@@ -1,0 +1,181 @@
+== diagnostic: uname -a ==
+Linux pdc-globus-prod-postcuration 5.15.0-1051-aws #56~20.04.1-Ubuntu SMP Tue Nov 28 15:43:31 UTC 2023 x86_64 x86_64 x86_64 GNU/Linux
+== diagnostic: sestatus ==
+sestatus was not found in the PATH
+== diagnostic: ifconfig ==
+ifconfig was not found in the PATH
+== diagnostic: func:get_fqdn() ==
+pdc-globus-prod-postcuration
+== diagnostic: func:cat(/etc/os-release) ==
+cat /etc/os-release
+  NAME="Ubuntu"
+  VERSION="20.04.6 LTS (Focal Fossa)"
+  ID=ubuntu
+  ID_LIKE=debian
+  PRETTY_NAME="Ubuntu 20.04.6 LTS"
+  VERSION_ID="20.04"
+  HOME_URL="https://www.ubuntu.com/"
+  SUPPORT_URL="https://help.ubuntu.com/"
+  BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+  PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+  VERSION_CODENAME=focal
+  UBUNTU_CODENAME=focal
+
+== diagnostic: func:cat(/var/lib/globus-connect-server/info.json) ==
+cat /var/lib/globus-connect-server/info.json
+  {
+      "manager_version": "5.4.71",
+      "api_version": "1.25.0",
+      "client_id": "a4f4f2f2-a2b0-4ecb-b1f5-bd8eeac3f4ac",
+      "endpoint_id": "a4f4f2f2-a2b0-4ecb-b1f5-bd8eeac3f4ac",
+      "domain_name": "f0ad1.36fe.data.globus.org",
+      "DATA_TYPE": "info#1.0.0"
+  }
+== diagnostic: func:user_is_logged_in() ==
+True
+== diagnostic: globus-gridftp-server --version ==
+== diagnostic: func:get_info_uri() ==
+https://f0ad1.36fe.data.globus.org/api/info
+== diagnostic: func:resolve_nodes() ==
+Domain f0ad1.36fe.data.globus.org resolves to 44.197.15.236
+== diagnostic: func:contact_info_uri() ==
+Error accessing GCS Manager at 44.197.15.236: HTTPSConnectionPool(host='44.197.15.236', port=443): Read timed out. (read timeout=1)
+== diagnostic: func:contact_gcs_data_service() ==
+ok
+== diagnostic: getent passwd gcsweb ==
+gcsweb:x:114:121::/var/lib/globus-connect-server/gcs-manager:/usr/sbin/nologin
+== diagnostic: getent passwd globusoidc ==
+globusoidc:x:113:119::/var/lib/globusoidc:/usr/sbin/nologin
+== diagnostic: systemctl status apache2 --no-pager --lines 10 ==
+● apache2.service - The Apache HTTP Server
+     Loaded: loaded (/lib/systemd/system/apache2.service; enabled; vendor preset: enabled)
+     Active: active (running) since Wed 2024-01-10 00:12:14 UTC; 1 weeks 5 days ago
+       Docs: https://httpd.apache.org/docs/2.4/
+    Process: 3476 ExecStart=/usr/sbin/apachectl start (code=exited, status=0/SUCCESS)
+    Process: 23442 ExecReload=/usr/sbin/apachectl graceful (code=exited, status=0/SUCCESS)
+   Main PID: 3480 (apache2)
+      Tasks: 127 (limit: 9384)
+     Memory: 247.8M
+     CGroup: /system.slice/apache2.service
+             ├─ 3480 /usr/sbin/apache2 -k start
+             ├─ 3482 /usr/sbin/apache2 -k start
+             ├─ 3483 /usr/sbin/apache2 -k start
+             ├─ 4597 /usr/sbin/apache2 -k start
+             ├─ 4842 /usr/sbin/apache2 -k start
+             ├─ 5450 /usr/sbin/apache2 -k start
+             ├─ 6321 /usr/sbin/apache2 -k start
+             ├─ 6353 /usr/sbin/apache2 -k start
+             ├─10293 /usr/sbin/apache2 -k start
+             ├─11480 /usr/sbin/apache2 -k start
+             ├─18052 /usr/sbin/apache2 -k start
+             ├─18084 /usr/sbin/apache2 -k start
+             ├─18582 /usr/sbin/apache2 -k start
+             ├─19516 /usr/sbin/apache2 -k start
+             ├─21186 /usr/sbin/apache2 -k start
+             ├─21187 /usr/sbin/apache2 -k start
+             └─22165 /usr/sbin/apache2 -k start
+
+Jan 19 00:00:31 pdc-globus-prod-postcuration systemd[1]: Reloaded The Apache HTTP Server.
+Jan 20 00:00:31 pdc-globus-prod-postcuration systemd[1]: Reloading The Apache HTTP Server.
+Jan 20 00:00:31 pdc-globus-prod-postcuration apachectl[21072]: AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.0.1.59. Set the 'ServerName' directive globally to suppress this message
+Jan 20 00:00:31 pdc-globus-prod-postcuration systemd[1]: Reloaded The Apache HTTP Server.
+Jan 21 00:00:31 pdc-globus-prod-postcuration systemd[1]: Reloading The Apache HTTP Server.
+Jan 21 00:00:31 pdc-globus-prod-postcuration apachectl[22646]: AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.0.1.59. Set the 'ServerName' directive globally to suppress this message
+Jan 21 00:00:31 pdc-globus-prod-postcuration systemd[1]: Reloaded The Apache HTTP Server.
+Jan 22 00:00:31 pdc-globus-prod-postcuration systemd[1]: Reloading The Apache HTTP Server.
+Jan 22 00:00:31 pdc-globus-prod-postcuration apachectl[23446]: AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.0.1.59. Set the 'ServerName' directive globally to suppress this message
+Jan 22 00:00:31 pdc-globus-prod-postcuration systemd[1]: Reloaded The Apache HTTP Server.
+== diagnostic: systemctl status gcs_manager --no-pager --lines 10 ==
+● gcs_manager.service - GCS Manager WSGI Service
+     Loaded: loaded (/lib/systemd/system/gcs_manager.service; enabled; vendor preset: enabled)
+     Active: active (running) since Tue 2024-01-09 11:57:18 UTC; 1 weeks 6 days ago
+TriggeredBy: ● gcs_manager.socket
+   Main PID: 477 (gunicorn)
+     Status: "Gunicorn arbiter booted"
+      Tasks: 5 (limit: 9384)
+     Memory: 346.1M
+     CGroup: /system.slice/gcs_manager.service
+             ├─ 477 /opt/globus/bin/python3 /opt/globus/bin/gunicorn --workers 4 --preload api_app -t 120
+             ├─1018 /opt/globus/bin/python3 /opt/globus/bin/gunicorn --workers 4 --preload api_app -t 120
+             ├─1028 /opt/globus/bin/python3 /opt/globus/bin/gunicorn --workers 4 --preload api_app -t 120
+             ├─1029 /opt/globus/bin/python3 /opt/globus/bin/gunicorn --workers 4 --preload api_app -t 120
+             └─1031 /opt/globus/bin/python3 /opt/globus/bin/gunicorn --workers 4 --preload api_app -t 120
+
+Jan 09 11:57:10 pdc-globus-prod-postcuration systemd[1]: Starting GCS Manager WSGI Service...
+Jan 09 11:57:18 pdc-globus-prod-postcuration gunicorn[477]: [2024-01-09 11:57:18 +0000] [477] [INFO] Starting gunicorn 20.1.0
+Jan 09 11:57:18 pdc-globus-prod-postcuration gunicorn[477]: [2024-01-09 11:57:18 +0000] [477] [INFO] Listening at: unix:/run/gcs_manager.sock (477)
+Jan 09 11:57:18 pdc-globus-prod-postcuration gunicorn[477]: [2024-01-09 11:57:18 +0000] [477] [INFO] Using worker: sync
+Jan 09 11:57:18 pdc-globus-prod-postcuration systemd[1]: Started GCS Manager WSGI Service.
+Jan 09 11:57:18 pdc-globus-prod-postcuration gunicorn[1018]: [2024-01-09 11:57:18 +0000] [1018] [INFO] Booting worker with pid: 1018
+Jan 09 11:57:18 pdc-globus-prod-postcuration gunicorn[1028]: [2024-01-09 11:57:18 +0000] [1028] [INFO] Booting worker with pid: 1028
+Jan 09 11:57:18 pdc-globus-prod-postcuration gunicorn[1029]: [2024-01-09 11:57:18 +0000] [1029] [INFO] Booting worker with pid: 1029
+Jan 09 11:57:18 pdc-globus-prod-postcuration gunicorn[1031]: [2024-01-09 11:57:18 +0000] [1031] [INFO] Booting worker with pid: 1031
+== diagnostic: systemctl status gcs_manager.socket --no-pager --lines 10 ==
+● gcs_manager.socket - GCS Manager socket
+     Loaded: loaded (/lib/systemd/system/gcs_manager.socket; enabled; vendor preset: enabled)
+     Active: active (running) since Tue 2024-01-09 11:57:10 UTC; 1 weeks 6 days ago
+   Triggers: ● gcs_manager.service
+     Listen: /run/gcs_manager.sock (Stream)
+      Tasks: 0 (limit: 9384)
+     Memory: 4.0K
+     CGroup: /system.slice/gcs_manager.socket
+
+Jan 09 11:57:10 pdc-globus-prod-postcuration systemd[1]: Starting GCS Manager socket.
+Jan 09 11:57:10 pdc-globus-prod-postcuration systemd[1]: Listening on GCS Manager socket.
+== diagnostic: systemctl status gcs_manager_assistant --no-pager --lines 10 ==
+● gcs_manager_assistant.service - GCS Manager Assistant Service
+     Loaded: loaded (/lib/systemd/system/gcs_manager_assistant.service; enabled; vendor preset: enabled)
+     Active: active (running) since Tue 2024-01-09 11:57:10 UTC; 1 weeks 6 days ago
+   Main PID: 478 (globus-connect-)
+      Tasks: 3 (limit: 9384)
+     Memory: 131.0M
+     CGroup: /system.slice/gcs_manager_assistant.service
+             └─478 /opt/globus/bin/python3 /opt/globus/bin/globus-connect-server assistant
+
+Jan 09 11:57:10 pdc-globus-prod-postcuration systemd[1]: Started GCS Manager Assistant Service.
+== diagnostic: systemctl status globus-gridftp-server --no-pager --lines 10 ==
+● globus-gridftp-server.service - Globus Connect GridFTP Service
+     Loaded: loaded (/lib/systemd/system/globus-gridftp-server.service; enabled; vendor preset: enabled)
+     Active: active (running) since Tue 2024-01-09 11:57:10 UTC; 1 weeks 6 days ago
+    Process: 481 ExecStart=/usr/sbin/globus-gridftp-server -S -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid (code=exited, status=0/SUCCESS)
+   Main PID: 550 (globus-gridftp-)
+      Tasks: 225 (limit: 9384)
+     Memory: 422.6M
+     CGroup: /system.slice/globus-gridftp-server.service
+             ├─  550 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path /
+             ├─ 2373 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─ 2582 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─ 2797 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─ 3758 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─ 3827 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─ 4693 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─ 4959 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─ 6091 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─ 6635 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─ 6701 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─ 6714 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─ 6727 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─10836 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─11667 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─11682 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─12022 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─12872 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─18421 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─18534 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─18836 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─19071 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─19152 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─19668 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─21507 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─21563 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─21576 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─21590 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─21866 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─22028 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─22524 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             ├─22537 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+             └─22550 /usr/sbin/globus-gridftp-server -c /etc/gridftp.conf -C /etc/gridftp.d -pidfile /run/globus-gridftp-server.pid -no-detach -config-base-path / -inetd -config-base-path / -dn
+
+Jan 09 11:57:10 pdc-globus-prod-postcuration systemd[1]: Starting Globus Connect GridFTP Service...
+Jan 09 11:57:10 pdc-globus-prod-postcuration systemd[1]: Started Globus Connect GridFTP Service.
+= check running_as_root:False =

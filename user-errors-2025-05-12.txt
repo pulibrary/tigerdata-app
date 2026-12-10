@@ -1,0 +1,7 @@
+Error creating project for 1120676743: Invalid netid: oblinsky for role Data Manager;Invalid netid: oblinsky for role Data Sponsor
+Error creating project for 1120686323: Invalid netid: tgreco for role Data Manager;Invalid netid: icristea for role Data Sponsor
+Error creating project for 1129144778: Invalid netid: wbakr for role Data Manager;Invalid netid: wbakr for role Data Sponsor
+Error creating project for 1129145015: Invalid netid: anatoly for role Data Manager;Invalid netid: anatoly for role Data Sponsor;Invalid netid: sg6027 for role Data User Read Only;Invalid netid: jp5375 for role Data User Read Only
+Error creating project for 1129201384: Invalid netid: kicinski for role Data Manager;Invalid netid: kicinski for role Data Sponsor
+Error creating project for 1129204054: Invalid netid: npo for role Data Manager;Invalid netid: npo for role Data Sponsor
+Error creating project for 1131170036: Invalid netid: tc3433 for role Data Manager;Invalid netid: dhopkins for role Data Sponsor

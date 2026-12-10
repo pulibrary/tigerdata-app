@@ -1,0 +1,14 @@
+Error creating project for 1026469249: Invalid netid: tpend for role Data Manager;Invalid netid: kc16 for role Data Sponsor;Invalid netid: aheadley for role Data User Read Only;Invalid netid: shaune for role Data User Read Only;Invalid netid: eliotj for role Data User Read Only;Invalid netid: sw5452 for role Data User Read Only
+Error creating project for 1031961630: Invalid netid: ja6448 for role Data Manager;Invalid netid: mhaataja for role Data Sponsor;Invalid netid: jq7140 for role Data User Read Only;Invalid netid: de4853 for role Data User Read Only
+Error creating project for 1040318827: Invalid netid: mt0207 for role Data Manager;Invalid netid: jl7155 for role Data User Read Only;Invalid netid: jd7499 for role Data User Read Only
+Error creating project for 1041343067: Invalid netid: xz8451 for role Data Manager;Invalid netid: jqfan for role Data Sponsor
+Error creating project for 1055173634: Invalid netid: mkunz for role Data Manager;Invalid netid: mkunz for role Data Sponsor
+Error creating project for 1062320270: Invalid netid: ab50 for role Data Manager;Invalid netid: donia for role Data Sponsor
+Error creating project for 1062481281: Invalid netid: tdzanic for role Data Manager;Invalid netid: martinel for role Data Sponsor
+Error creating project for 1065738300: Invalid netid: cg0566 for role Data Manager;Invalid netid: cg0566 for role Data Sponsor
+Error creating project for 1065745963: Invalid netid: cg0566 for role Data Manager;Invalid netid: cg0566 for role Data Sponsor
+Error creating project for 1065748400: Invalid netid: cg0566 for role Data Manager;Invalid netid: cg0566 for role Data Sponsor
+Error creating project for 1066063219: Invalid netid: mkunz for role Data Manager;Invalid netid: mkunz for role Data Sponsor
+Error creating project for 1066357667: Invalid netid: lh0379 for role Data Manager;Invalid netid: ng5451 for role Data Sponsor
+Error creating project for 1066594108: Invalid netid: tf4959 for role Data Manager;Invalid netid: tf4959 for role Data Sponsor;Invalid netid: yq9346 for role Data User Read Only;Invalid netid: fl4994 for role Data User Read Only;Invalid netid: ml8402 for role Data User Read Only;Invalid netid: yy9263 for role Data User Read Only;Invalid netid: xz9049 for role Data User Read Only;Invalid netid: jw9177 for role Data User Read Only
+Error creating project for 1083: Invalid netid: bill for role Data Manager;Invalid netid: bill for role Data Sponsor

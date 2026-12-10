@@ -13,4 +13,10 @@ class Users::MediafluxCallbacksController < ApplicationController
     current_user.mediaflux_login(token, session)
     redirect_to(session["original_path"] || dashboard_path)
   end
+
+  def entra
+    token = params["__login.token"]
+    current_user.mediaflux_login(token, session, token_type: "oauth")
+    redirect_to(session["original_path"] || dashboard_path)
+  end
 end

@@ -1,0 +1,2 @@
+Error creating project for 1066063219: Invalid netid: zh5317 for role Data User Read Only
+Error creating project for 1071789092: Invalid netid: duffy for role Data Manager;Invalid netid: duffy for role Data Sponsor
