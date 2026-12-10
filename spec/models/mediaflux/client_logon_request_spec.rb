@@ -11,7 +11,7 @@ RSpec.describe Mediaflux::ClientLogonRequest, connect_to_mediaflux: true, type: 
 
   describe "#session_token" do
     it "authenticates and stores the session token" do
-      expect(request.session_token).to_not be_blank
+      expect(request.session_token).not_to be_blank
 
       expect(a_request(:post, mediaflux_url).with do |req|
         # req.body.include?("<service name=\"system.logon\"")
