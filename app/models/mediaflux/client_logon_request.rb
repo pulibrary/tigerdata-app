@@ -1,5 +1,9 @@
 # frozen_string_literal: true
 
+# This class is used to get a redirect url to allow the application to call system.login with the result
+
+# The result of the call is returned later to the mediaflux_entra_url route
+
 module Mediaflux
   class ClientLogonRequest < Request
     # Specifies the logon service within the Mediaflux API
@@ -14,14 +18,6 @@ module Mediaflux
     end
 
     private
-
-    class << self
-      # The Rails configuration options specifying the Mediaflux server
-      # @return [Hash]
-      def mediaflux
-        Rails.configuration.mediaflux
-      end
-    end
 
     def response_redirect_element
       response_xml.xpath("response/reply/result/redirect-url").text
