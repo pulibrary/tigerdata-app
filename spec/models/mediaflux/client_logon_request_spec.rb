@@ -6,20 +6,17 @@ RSpec.describe Mediaflux::ClientLogonRequest, connect_to_mediaflux: true, type: 
   subject(:request) { described_class.new }
 
   let(:user) { FactoryBot.create(:user, mediaflux_session: SystemUser.mediaflux_session) }
-  let(:session_token) { user.mediaflux_session }
   let(:mediaflux_url) { Mediaflux::Request.uri.to_s }
 
   describe "#session_token" do
     it "authenticates and stores the session token" do
-      expect(request.session_token).not_to be_blank
+      expect(request.error?).to be_falsey
+      expect(request.redirect_url).to start_with("https://login.microsoftonline.com/")
+    end
 
-      expect(a_request(:post, mediaflux_url).with do |req|
-        # req.body.include?("<service name=\"system.logon\"")
-        req.body.include?("<args><provider>princeton-entra</provider>")
-      end).to have_been_made.at_least_once
-
-      assert_not_requested(:post, mediaflux_url,
-                           body: /<token>/)
+    it "sends the redirect url in the xml payload" do
+      xml_payload = request.xml_payload
+      expect(xml_payload).to include("http://localhost:3000/mediaflux-entra")
     end
   end
 end

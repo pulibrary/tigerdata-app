@@ -70,3 +70,5 @@ Rails.application.configure do
   # Required for Vite integration.
   config.eager_load = false
 end
+
+Rails.application.routes.default_url_options[:host] = "localhost:3000"
