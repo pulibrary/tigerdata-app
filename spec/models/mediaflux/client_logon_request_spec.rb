@@ -10,7 +10,7 @@ RSpec.describe Mediaflux::ClientLogonRequest, connect_to_mediaflux: true, type: 
 
   describe "#session_token" do
     it "authenticates and stores the session token" do
-      expect(request.error?).to be_falsey
+      expect(request).not_to be_error
       expect(request.redirect_url).to start_with("https://login.microsoftonline.com/")
     end
 
