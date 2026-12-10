@@ -208,4 +208,35 @@ RSpec.describe User, type: :model do
       expect(user.mediaflux_session).to eq("222session")
     end
   end
+
+  describe "#mediaflux_login" do
+    let(:user) { described_class.new }
+    let(:login_mock) { instance_double(Mediaflux::LogonRequest, session_token: "222session", error?: false) }
+
+    before do
+      allow(Mediaflux::LogonRequest).to receive(:new).and_return(login_mock)
+      allow(User).to receive(:update_user_roles).and_return(true)
+    end
+
+    it "stores the mediaflux session in the user and session" do
+      session = {}
+      user.mediaflux_login("abc123", session)
+      expect(user.mediaflux_session).to eq("222session")
+      expect(session[:mediaflux_session]).to eq("222session")
+      expect(session[:active_web_user]).to be(true)
+      expect(User).to have_received(:update_user_roles).with(user: user)
+    end
+
+    it "loads the mediaflux session for a cas token by default" do
+      session = {}
+      user.mediaflux_login("abc123", session)
+      expect(Mediaflux::LogonRequest).to have_received(:new).with(identity_token: "abc123", token_type: "cas")
+    end
+
+    it "loads the mediaflux session for passes the token type on" do
+      session = {}
+      user.mediaflux_login("abc123", session, token_type: "oauth")
+      expect(Mediaflux::LogonRequest).to have_received(:new).with(identity_token: "abc123", token_type: "oauth")
+    end
+  end
 end
