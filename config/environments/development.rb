@@ -93,3 +93,5 @@ Rails.application.configure do
   # Do not eager load code on boot (required for Vite integration)
   config.eager_load = false
 end
+
+Rails.application.routes.default_url_options[:host] = "localhost:3000"
