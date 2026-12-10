@@ -32,4 +32,27 @@ RSpec.describe Users::MediafluxCallbacksController, type: :controller do
       expect(response).to redirect_to user_path(user.id)
     end
   end
+
+
+  describe "#entra" do
+    it "redirects to the dashboard" do
+      allow_any_instance_of(User).to receive(:mediaflux_login).and_return(true)
+      get :entra, params: { __login: { token: "token123" } }
+      expect(response).to redirect_to dashboard_path
+    end
+
+    it "redirects to the original_path" do
+      allow_any_instance_of(User).to receive(:mediaflux_login).and_return(true)
+      session[:original_path] = user_path(user.id)
+      get :entra, params: { __login: { token: "token123" } }
+      expect(response).to redirect_to user_path(user.id)
+    end
+
+    it "redirects to the original_path" do
+      allow_any_instance_of(User).to receive(:mediaflux_login).and_raise(StandardError.new("Invalid Logon"))
+      session[:original_path] = user_path(user.id)
+      get :entra, params: { __login: { token: "token123" } }
+      expect(response).to redirect_to root_path
+    end
+  end
 end
