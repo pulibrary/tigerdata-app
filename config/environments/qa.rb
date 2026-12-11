@@ -110,3 +110,6 @@ Rails.application.configure do
   # config vite
   config.eager_load = true
 end
+
+Rails.application.routes.default_url_options[:host] = "tigerdata-qa.princeton.edu"
+Rails.application.routes.default_url_options[:protocol] = "https"

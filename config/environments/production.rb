@@ -115,3 +115,6 @@ Rails.application.configure do
   # Eager load code on boot (for Vite integration)
   config.eager_load = true
 end
+
+Rails.application.routes.default_url_options[:host] = "tigerdata-prod.princeton.edu"
+Rails.application.routes.default_url_options[:protocol] = "https"
