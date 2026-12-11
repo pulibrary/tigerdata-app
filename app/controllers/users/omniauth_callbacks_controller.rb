@@ -8,6 +8,8 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
     set_cas_session
 
     if @user.nil? && access_token&.provider == "cas"
+    # without "&"
+    # if access token is not nil and not access_token.provider == cas
       Rails.logger.warn "User from CAS with netid #{access_token&.uid} was not found. Provider: cas"
       redirect_to help_path
       flash.notice = "You can not be signed in at this time."
