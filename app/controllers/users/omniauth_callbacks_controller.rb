@@ -24,21 +24,17 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
 
   def entra_id
     access_token = request.env["omniauth.auth"]
-    @user = User.from_entra_id(access_token)
-    if @user.nil? && access_token&.provider == "entra_id"
-      Rails.logger.warn "User from Entra ID with netid #{access_token.info.email} was not found. Provider: #{access_token&.provider}"
+    entra_operation = HandleEntraCallback.new
+    result = entra_operation.call(access_token:)
+    if result.success?
+      result_hash = result.value!
+      @user = result_hash["user"]
+      session[:application_user] = @user.uid
+      redirect_to result_hash["url"], allow_other_host: true
+    else
+      Rails.logger.error("Error handling entra callback, error: #{result.failure}")
       redirect_to help_path
       flash.notice = "You can not be signed in at this time."
-    elsif @user.nil?
-      Rails.logger.warn "User from Entra ID with netid #{access_token.info.email} was not found. Provider: #{access_token&.provider}"
-      redirect_to root_path
-      flash.alert = "You are not a recognized Entra ID user."
-    else
-      # current_user.mediaflux_login(token, session, token_type: "oauth")
-      req = Mediaflux::ClientLogonRequest.new
-      req.resolve
-      session[:application_user] = @user.uid
-      redirect_to req.redirect_url, allow_other_host: true
     end
   end
 
