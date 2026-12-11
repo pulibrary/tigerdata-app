@@ -1,11 +1,13 @@
 # frozen_string_literal: true
 
 # Converts the cas token into a user
-class UserFromEntraAttributes < Dry::Operation
+class HandleEntraCallback < Dry::Operation
   def call(access_token:)
     uid = step parse_entra_uid(access_token)
     current_user = step existing_user(uid:)
-    step user_from_token(uid:, current_user:, access_token:)
+    user = step user_from_token(uid:, current_user:, access_token:)
+    url = step mediaflux_client_logon
+    { "user" => user, "url" => url }
   end
 
   private
@@ -35,5 +37,14 @@ class UserFromEntraAttributes < Dry::Operation
     email = access_token.extra.raw_info.unique_name
     uid = email.split('@princeton.edu').first
     Success(uid)
+  end
+
+  def mediaflux_client_logon
+    req = Mediaflux::ClientLogonRequest.new
+    if req.error?
+      Failure("Failed Mediaflux client logon. #{req.response_error}")
+    else
+      Success(req.redirect_url)
+    end
   end
 end

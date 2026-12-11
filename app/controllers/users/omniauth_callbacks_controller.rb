@@ -20,6 +20,22 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
     end
   end
 
+  def entra_id
+    access_token = request.env["omniauth.auth"]
+    entra_operation = HandleEntraCallback.new
+    result = entra_operation.call(access_token:)
+    if result.success?
+      result_hash = result.value!
+      @user = result_hash["user"]
+      session[:application_user] = @user.uid
+      redirect_to result_hash["url"], allow_other_host: true
+    else
+      Rails.logger.error("Error handling entra callback, error: #{result.failure}")
+      redirect_to root_path
+      flash.notice = "You can not be signed in at this time."
+    end
+  end
+
   private
 
   def set_cas_session

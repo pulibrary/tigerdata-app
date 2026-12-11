@@ -38,7 +38,7 @@ describe "home", type: :system do
 
       visit "/"
 
-      expect(page).to have_css "header form[action='TODO: fill in with real path likely user_entra_id_omniauth_authorize_path']"
+      expect(page).to have_css "header form[action='#{user_entra_id_omniauth_authorize_path}']"
       test_strategy.switch!(:entra_enabled, original_value)
     end
   end
