@@ -7,7 +7,7 @@ class HandleEntraCallback < Dry::Operation
     current_user = step existing_user(uid:)
     user = step user_from_token(uid:, current_user:, access_token:)
     url = step mediaflux_client_logon
-    {"user" => user, "url" => url}
+    { "user" => user, "url" => url }
   end
 
   private
@@ -42,7 +42,7 @@ class HandleEntraCallback < Dry::Operation
   def mediaflux_client_logon
     req = Mediaflux::ClientLogonRequest.new
     if req.error?
-     Failure("Failed Mediaflux client logon. #{req.response_error}")
+      Failure("Failed Mediaflux client logon. #{req.response_error}")
     else
       Success(req.redirect_url)
     end

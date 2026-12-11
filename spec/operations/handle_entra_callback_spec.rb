@@ -77,7 +77,7 @@ RSpec.describe HandleEntraCallback, type: :operation, integration: true do
 
       it "returns a failure if the MediafluxClientLogon fails" do
         User.create!(uid: "entra_user@example.edu", email: "", given_name: "", family_name: "", display_name: "")
-        mock_response = instance_double(Mediaflux::ClientLogonRequest, "error?": true, response_error: "error")
+        mock_response = instance_double(Mediaflux::ClientLogonRequest, error?: true, response_error: "error")
         allow(Mediaflux::ClientLogonRequest).to receive(:new).and_return(mock_response)
 
         result = described_class.new.call(access_token: access_token_entra)
