@@ -31,7 +31,7 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
       redirect_to result_hash["url"], allow_other_host: true
     else
       Rails.logger.error("Error handling entra callback, error: #{result.failure}")
-      redirect_to help_path
+      redirect_to root_path
       flash.notice = "You can not be signed in at this time."
     end
   end
