@@ -27,7 +27,7 @@ class Users::MediafluxCallbacksController < ApplicationController
   rescue StandardError => e
     if e.message.start_with?("Invalid Logon")
       Rails.logger.error("Mediaflux login failed for user #{current_user.uid}: #{e.message}")
-      redirect_to root_path, alert: "Mediaflux login failed. Please try again."
+      redirect_to root_path, alert: I18n.t("mediaflux_login_failed")
     else
       raise e
     end
