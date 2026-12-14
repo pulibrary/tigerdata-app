@@ -186,5 +186,44 @@ RSpec.describe NewProjectRequestsController, type: :controller do
       get :approve, params: { id: valid_request.id }
       expect(response).to redirect_to "http://test.host/mediaflux_passthru?path=%2Fnew_project_requests%2F#{valid_request.id}%2Fapprove"
     end
+
+    context "entra login is enabled" do
+      let(:original_entra_enabled) { Flipflop.entra_enabled? }
+      let(:test_strategy) { Flipflop::FeatureSet.current.test! }
+
+      before do
+        original_entra_enabled # make sure the original is loaded
+        test_strategy.switch!(:entra_enabled, true)
+      end
+
+      after do
+        test_strategy.switch!(:entra_enabled, original_entra_enabled)
+      end
+
+      it "redirects to entra instead of mediaflux passthru" do
+        Mediaflux::LogoutRequest.new(session_token: original_session).resolve
+        allow(NewProjectRequest).to receive(:find).and_return(valid_request)
+        allow(valid_request).to receive(:approve).and_raise(Mediaflux::SessionExpired, "Session expired for token")
+        get :approve, params: { id: valid_request.id }
+        expect(response.redirect_url).to start_with "https://login.microsoftonline.com/"
+      end
+
+      it "redirects to entra instead of mediaflux passthru when ProjectCreateError is thrown" do
+        Mediaflux::LogoutRequest.new(session_token: original_session).resolve
+        allow(NewProjectRequest).to receive(:find).and_return(valid_request)
+        allow(valid_request).to receive(:approve).and_raise(ProjectCreate::ProjectCreateError, "Session expired for token")
+        get :approve, params: { id: valid_request.id }
+        expect(response.redirect_url).to start_with "https://login.microsoftonline.com/"
+      end
+
+      it "logs the user out if the Mediaflux::ClientLogonRequest fails" do
+        Mediaflux::LogoutRequest.new(session_token: original_session).resolve
+        allow(NewProjectRequest).to receive(:find).and_return(valid_request)
+        allow(valid_request).to receive(:approve).and_raise(Mediaflux::SessionExpired, "Session expired for token")
+        allow_any_instance_of(Mediaflux::ClientLogonRequest).to receive(:error?).and_return(true)
+        get :approve, params: { id: valid_request.id }
+        expect(response).to redirect_to destroy_user_session_path
+      end
+    end
   end
 end

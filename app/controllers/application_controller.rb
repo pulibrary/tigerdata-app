@@ -51,11 +51,26 @@ class ApplicationController < ActionController::Base
   rescue ActionView::Template::Error, Mediaflux::SessionExpired => e
     raise unless e.is_a?(Mediaflux::SessionExpired) || e.cause.is_a?(Mediaflux::SessionExpired)
     if session[:active_web_user] || file_listing_action?
-      redirect_to mediaflux_passthru_path(path: request.path)
+      redirect_for_login(path: request.path)
     elsif session_error_handler
       retry
     else
       raise
+    end
+  end
+
+  def redirect_for_login(path:)
+    if Flipflop.entra_enabled?
+      req = Mediaflux::ClientLogonRequest.new
+      if req.error?
+        flash[:alert] = "Failed to refresh your mediaflux session. #{req.response_error}"
+        redirect_to destroy_user_session_path # make the user login again if we can't refresh the session
+      else
+        session["application_user"] = current_user.uid
+        redirect_to req.redirect_url, allow_other_host: true
+      end
+    else
+      redirect_to mediaflux_passthru_path(path: path)
     end
   end
 
