@@ -81,7 +81,7 @@ class PrincetonUsers
       raise TigerData::LdapError, "More than one user matches supplied uid: #{uid}" if person.length > 1
 
       return unless check_for_inactive_ldap_entries(person)
-      user = User.find_by_uid(uid)
+      user = User.find_by(uid: uid)
       raise TigerData::LdapError, "No user with uid #{uid} found in database" if user.blank?
       return if user.nil?
       user.destroy!
