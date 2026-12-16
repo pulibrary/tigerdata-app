@@ -4,5 +4,4 @@ namespace :delete_users do
     uid = args[:uid]
     PrincetonUsers.delete_user_from_ldap_by_uid(uid)
   end
-
 end
