@@ -1539,7 +1539,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"core-js@npm:^3.8.3":
+"core-js@npm:^3.51.0":
   version: 3.51.0
   resolution: "core-js@npm:3.51.0"
   checksum: 10c0/1c10402cb9e8748c17327a68ba7a69e535d125cc81b63261506400681bdd814c6267c55fbc51fafd71d3094dcb25f5f41cc1bc5caba6a15118c73aec9653dd3b
@@ -2629,17 +2629,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lux-design-system@npm:^7.15.2":
-  version: 7.15.2
-  resolution: "lux-design-system@npm:7.15.2"
+"lux-design-system@npm:^7.17.1":
+  version: 7.17.1
+  resolution: "lux-design-system@npm:7.17.1"
   dependencies:
-    core-js: "npm:^3.8.3"
-    register-service-worker: "npm:^1.7.2"
-    tar: "npm:^7.5.21"
+    core-js: "npm:^3.51.0"
     v-calendar: "npm:^3.1.2"
     vue-draggable-plus: "npm:^0.3.5"
     vue3-cookies: "npm:^1.0.6"
-  checksum: 10c0/3a3a1293f49aa2f1a0c802ec55701ba1c9ea4ffa84c60a6aa105bd421c8e9128dd56bb2a0d10dcd539c4c5c0668276a51cdb1bc5c0a6011ccce60299a7dbf1b6
+  checksum: 10c0/fbe3fa81a1542c1ad15753b8f2094a6293e8fdd2e03c33a6a91c6f6a3e5e1a892ca7c46cada136e9bc1486de5dd2c208b3f2783d7c90d52692e3a9ac06a9f195
   languageName: node
   linkType: hard
 
@@ -3055,13 +3053,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"register-service-worker@npm:^1.7.2":
-  version: 1.7.2
-  resolution: "register-service-worker@npm:1.7.2"
-  checksum: 10c0/3ce63aee5fcc601bbe8ecb83589a75787cf2796f2c01554391fa47074db6a665907a0564eca176558c8882e698825b1fca0c0189d53aca11b4d907591bb72143
-  languageName: node
-  linkType: hard
-
 "reka-ui@npm:2.10.1":
   version: 2.10.1
   resolution: "reka-ui@npm:2.10.1"
@@ -3352,7 +3343,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tar@npm:^7.5.21, tar@npm:^7.5.7":
+"tar@npm:^7.5.7":
   version: 7.5.23
   resolution: "tar@npm:7.5.23"
   dependencies:
@@ -3400,7 +3391,7 @@ __metadata:
     less: "npm:^4.9.1"
     lint-staged: "npm:^17.6.1"
     lodash: "npm:^4.18.1"
-    lux-design-system: "npm:^7.15.2"
+    lux-design-system: "npm:^7.17.1"
     minimatch: "npm:11.0.10"
     nanoid: "npm:^6.0.2"
     pre-commit: "npm:2.0.0"
