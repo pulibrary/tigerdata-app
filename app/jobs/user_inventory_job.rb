@@ -3,15 +3,13 @@
 class UserInventoryJob < ApplicationJob
   # Step 1: Get all Inactive NETIDs
   def list_inactive_accounts
-    #call princeton_users to get all inactive accounts
+    # call princeton_users to get all inactive accounts
     inactive_accounts = PrincetonUsers.list_all_users_from_ldap
-    puts "Inactive accounts: #{inactive_accounts}"
+    Rails.logger.debug { "Inactive accounts: #{inactive_accounts}" }
   end
-
 
   # Step 2: Get all projects that have inactive accounts associated with them
-  def list_affected_projects
-  end
+  def list_affected_projects; end
 
   # Step 3: Generate report containing affected projects
   def perform

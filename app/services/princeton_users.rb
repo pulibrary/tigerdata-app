@@ -73,12 +73,11 @@ class PrincetonUsers
           people = ldap_connection.search(filter:, attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname, :useraccountcontrol]);
           @inactive_users = []
           @users_list = []
-          if ldap_connection.get_operation_result.message == "Success"
-            # check if each user is active or inactive and return a list of inactive users
-            @inactive_users << people.select { |person| check_for_inactive_ldap_entries(person) }
-            @users_list = @inactive_users.first.map { |person| { uid: person[:uid].first, display_name: person[:pudisplayname].first, email: person[:edupersonprincipalname].first } }
-            return @users_list
-          end
+          next unless ldap_connection.get_operation_result.message == "Success"
+          # check if each user is active or inactive and return a list of inactive users
+          @inactive_users << people.select { |person| check_for_inactive_ldap_entries(person) }
+          @users_list = @inactive_users.first.map { |person| { uid: person[:uid].first, display_name: person[:pudisplayname].first, email: person[:edupersonprincipalname].first } }
+          return @users_list
         end
       else
         msg = "Can not load users from ldap.  We can not connect!"

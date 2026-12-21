@@ -6,5 +6,4 @@ namespace :user_inventory do
   task run: :environment do
     UserInventoryJob.perform_now
   end
-
 end
