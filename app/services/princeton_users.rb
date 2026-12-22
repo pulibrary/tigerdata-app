@@ -77,6 +77,8 @@ class PrincetonUsers
           # check if each user is active or inactive and return a list of inactive users
           @inactive_users << people.select { |person| check_for_inactive_ldap_entries(person) }
           @users_list = @inactive_users.first.map { |person| { uid: person[:uid].first, display_name: person[:pudisplayname].first, email: person[:edupersonprincipalname].first } }
+          @users_list.select! { |user| user[:uid] != "libtigerdatadev" } # remove the test account from the list of inactive users
+          @users_list.select! { |user| User.find_by_uid(user[:uid]) } # remove the test account from the list of inactive users
           return @users_list
         end
       else
