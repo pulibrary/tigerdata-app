@@ -66,12 +66,47 @@ class PrincetonUsers
       end
     end
 
+    def list_all_users_from_ldap(current_uid_start: "", ldap_connection: default_ldap_connection)
+      if ldap_connection.bind # check our connection to ldap with a bind
+        CHARS_AND_NUMS.each do |char|
+          filter = ~ Net::LDAP::Filter.eq("pustatus", "guest") & Net::LDAP::Filter.eq("uid", "#{current_uid_start}#{char}*")
+          people = ldap_connection.search(filter:, attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname, :useraccountcontrol]);
+          @inactive_users = []
+          @users_list = []
+          next unless ldap_connection.get_operation_result.message == "Success"
+          # check if each user is active or inactive and return a list of inactive users
+          @inactive_users << people.select { |person| check_for_inactive_ldap_entries(person) }
+          @users_list = @inactive_users.first.map { |person| { uid: person[:uid].first, display_name: person[:pudisplayname].first, email: person[:edupersonprincipalname].first } }
+          @users_list.select! { |user| user[:uid] != "libtigerdatadev" } # remove the test account from the list of inactive users
+          @users_list.select! { |user| User.find_by_uid(user[:uid]) } # remove the test account from the list of inactive users
+          return @users_list
+        end
+      else
+        msg = "Can not load users from ldap.  We can not connect!"
+        Honeybadger.notify(msg)
+        Rails.logger.warn(msg)
+      end
+    end
+
     def create_user_from_ldap_by_uid(uid, ldap_connection: default_ldap_connection)
       filter = Net::LDAP::Filter.eq('uid', uid)
       person = ldap_connection.search(filter:, attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname, :useraccountcontrol]);
       raise TigerData::LdapError, "No user with uid #{uid} found" if person.blank? || person.empty?
       raise TigerData::LdapError, "More than one user matches supplied uid: #{uid}" if person.length > 1
       user_from_ldap(person.first)
+    end
+
+    def delete_user_from_ldap_by_uid(uid, ldap_connection: default_ldap_connection)
+      filter = Net::LDAP::Filter.eq('uid', uid)
+      person = ldap_connection.search(filter:, attributes: [:pudisplayname, :givenname, :sn, :uid, :edupersonprincipalname, :useraccountcontrol]);
+      raise TigerData::LdapError, "No user with uid #{uid} found" if person.blank? || person.empty?
+      raise TigerData::LdapError, "More than one user matches supplied uid: #{uid}" if person.length > 1
+
+      return unless check_for_inactive_ldap_entries(person.first)
+      user = User.find_by(uid: uid)
+      raise TigerData::LdapError, "No user with uid #{uid} found in database" if user.blank?
+      return if user.nil?
+      user.destroy!
     end
 
     # Creates or updates a User from an LDAP entry.
@@ -121,6 +156,17 @@ class PrincetonUsers
       ### ADD CHECK FOR INACTIVE ACCOUNTS
       malformed = uid_blank || edupersonprincipalname_blank || inactive_account
       malformed
+    end
+
+    def check_for_inactive_ldap_entries(ldap_person)
+      inactive_account = if ldap_person[:useraccountcontrol].first.nil? || ldap_person[:uid].first.nil?
+                           true
+                         elsif ldap_person[:uid].first.match?("libtigerdatadev") # The test account is listed as inactive, but we should not treat it as malformed
+                           false
+                         else
+                           ldap_person[:useraccountcontrol].first.match?(INACTIVE_ACCOUNT_CODE)
+                         end
+      inactive_account
     end
 
     def default_ldap_connection
